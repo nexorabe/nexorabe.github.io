@@ -526,6 +526,127 @@ table.comparatif col.colonne-phare, table.comparatif .colonne-phare { background
 .pied-bas { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; justify-content: space-between; border-top: 1px solid var(--trait); padding-top: 1.25rem; }
 .pied-bas p { font-size: .8rem; color: var(--texte-doux); }
 
+/* ---------- accueil multilingue ----------
+   Masque au depart (attribut hidden) : si le JavaScript ne tourne pas,
+   le visiteur voit directement le site, jamais un ecran noir bloque. */
+.accueil {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--encre);
+  transition: opacity .55s ease, visibility .55s ease;
+}
+.accueil.part { opacity: 0; visibility: hidden; }
+.accueil-bloc {
+  display: grid; gap: .85rem; justify-items: center; text-align: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.accueil-bloc img {
+  height: clamp(48px, 9vw, 72px); width: auto; display: block;
+  filter: var(--inversion-logo);
+  animation: respire 2.6s ease-in-out infinite;
+}
+.accueil-salut {
+  font-family: var(--titre); font-weight: 700;
+  font-size: clamp(1.35rem, 4.6vw, 2.4rem); letter-spacing: -.02em;
+}
+.accueil-devise {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--texte-doux);
+}
+.accueil-passer { font-size: .72rem; color: var(--texte-doux); margin-top: .6rem; }
+@keyframes respire {
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50%      { transform: translateY(-8px) rotateY(180deg); }
+}
+
+/* ---------- relief et mouvement ---------- */
+.scene { perspective: 1500px; }
+.navigateur, .mobile {
+  transform-style: preserve-3d;
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1);
+  will-change: transform;
+}
+.relief3d {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: .45; z-index: 0;
+}
+.offre { transform-style: preserve-3d; }
+.offre:hover { transform: translateY(-4px) rotateX(2.5deg); }
+.pilier { transition: transform .25s ease, background .25s ease; }
+.pilier:hover { transform: translateY(-2px); background: var(--encre-2); }
+.etape { transition: transform .25s ease; }
+.etape:hover { transform: translateY(-2px); }
+
+/* ---------- assistant de devis ---------- */
+.ia-ouvrir {
+  position: fixed; z-index: 90;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.1rem; border: 0; border-radius: 999px;
+  background: var(--eclat); color: var(--sur-eclat);
+  font-family: var(--corps); font-weight: 600; font-size: .88rem;
+  box-shadow: var(--ombre); cursor: pointer;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.ia-ouvrir:hover { transform: translateY(-2px); }
+.ia-ouvrir svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ia {
+  position: fixed; z-index: 95;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: auto; max-width: 390px; margin-left: auto;
+  max-height: min(80vh, 640px);
+  display: flex; flex-direction: column;
+  background: var(--encre-2); border: 1px solid var(--trait-fort);
+  border-radius: 16px; box-shadow: var(--ombre); overflow: hidden;
+}
+.ia-tete {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .8rem 1rem; border-bottom: 1px solid var(--trait); background: var(--encre-3);
+}
+.ia-tete img { height: 18px; width: auto; display: block; filter: var(--inversion-logo); }
+.ia-tete b { font-family: var(--titre); font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; }
+.ia-tete .ia-fermer {
+  margin-left: auto; background: transparent; border: 0; color: var(--texte-doux);
+  font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0 .2rem;
+}
+.ia-tete .ia-fermer:hover { color: var(--texte); }
+.ia-corps { padding: 1rem; overflow-y: auto; display: grid; gap: .7rem; align-content: start; }
+.ia-dit {
+  background: var(--encre); border: 1px solid var(--trait); border-radius: 12px 12px 12px 4px;
+  padding: .7rem .85rem; font-size: .9rem; max-width: 92%;
+}
+.ia-vous {
+  background: var(--eclat); color: var(--sur-eclat); border-radius: 12px 12px 4px 12px;
+  padding: .5rem .8rem; font-size: .86rem; font-weight: 600; justify-self: end; max-width: 88%;
+}
+.ia-choix { display: grid; gap: .4rem; }
+.ia-choix button {
+  text-align: left; font-family: var(--corps); font-size: .87rem; font-weight: 500;
+  padding: .6rem .8rem; border-radius: 10px;
+  border: 1px solid var(--trait-fort); background: transparent; color: var(--texte); cursor: pointer;
+}
+.ia-choix button:hover { background: var(--voile); }
+.ia-devis {
+  background: var(--encre); border: 1px solid var(--trait); border-radius: 12px; padding: .85rem;
+  font-size: .86rem; display: grid; gap: .3rem;
+}
+.ia-devis .l { display: flex; justify-content: space-between; gap: 1rem; color: var(--texte-doux); }
+.ia-devis .l b { color: var(--texte); font-weight: 500; }
+.ia-devis .total {
+  display: flex; justify-content: space-between; gap: 1rem;
+  border-top: 1px solid var(--trait); margin-top: .35rem; padding-top: .5rem;
+  font-family: var(--titre); font-weight: 700; font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.ia-devis .apres { font-size: .76rem; color: var(--texte-doux); margin-top: .35rem; }
+.ia-pied { padding: .7rem 1rem; border-top: 1px solid var(--trait); display: flex; flex-wrap: wrap; gap: .4rem; }
+.ia-note { font-size: .72rem; color: var(--texte-doux); padding: 0 1rem .8rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
@@ -533,4 +654,6 @@ table.comparatif col.colonne-phare, table.comparatif .colonne-phare { background
     transition-duration: .001ms !important;
     scroll-behavior: auto !important;
   }
+  .navigateur, .mobile, .offre:hover, .pilier:hover, .etape:hover { transform: none !important; }
+  .relief3d { display: none; }
 }
