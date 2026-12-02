@@ -225,6 +225,13 @@
     domaine: 15, hebergement: 40
   };
 
+  /* Adresse du serveur intermediaire (dossier serveur_nexora).
+     Tant qu'elle est vide, l'assistant fonctionne en mode hors ligne :
+     questions a boutons et FAQ, sans aucun appel reseau ni aucun cout.
+     Une fois le serveur deploye, colle son adresse ici, par exemple
+     "https://nexora-assistant.TON-COMPTE.workers.dev". */
+  var IA_ENDPOINT = "";
+
   var QUESTIONS = [
     {
       cle: "besoin",
@@ -315,6 +322,7 @@
     var corps = panneau.querySelector("#ia-corps");
     var etat = {};
     var index = 0;
+    var histoire = [];   // conversation envoyee au serveur, en mode connecte
 
     function bulle(texte, classe) {
       var d = document.createElement("div");
@@ -367,19 +375,101 @@
       finir("Bonjour Nexora,\n\nJ'ai un site existant à refaire et je voudrais le diagnostic gratuit.\nVoici son adresse : \n\nMerci !");
     }
 
+    function apresReponse() {
+      var choix = [{ t: "J'ai une autre question", v: "encore" },
+                   { t: "Estimer le prix de mon site", v: "devis" }];
+      proposer(choix, function (d) {
+        if (d.v === "encore") { return questions(); }
+        etat = { besoin: "creer" };
+        index = 1;
+        suivante();
+      });
+    }
+
     function questions() {
       bulle("Bien sûr. Sur quoi porte votre question ?", "ia-dit");
-      proposer(FAQ.map(function (f, i) { return { t: f.q, v: i }; }), function (c) {
+      var choix = FAQ.map(function (f, i) { return { t: f.q, v: i }; });
+      if (IA_ENDPOINT) { choix.push({ t: "Écrire ma propre question", v: "libre" }); }
+      proposer(choix, function (c) {
+        if (c.v === "libre") { return saisieLibre(); }
         bulle(FAQ[c.v].r, "ia-dit");
+        apresReponse();
+      });
+    }
+
+    /* ---------- question libre, via le serveur intermediaire ----------
+       Le site n'a aucune cle : il parle au serveur, qui parle a Claude.
+       Si le serveur ne repond pas, on retombe sur la FAQ a boutons. */
+    function saisieLibre() {
+      var zone = document.createElement("form");
+      zone.className = "ia-saisie";
+      zone.innerHTML =
+        '<input type="text" maxlength="400" placeholder="Votre question…" aria-label="Votre question">' +
+        '<button type="submit">Envoyer</button>';
+      corps.appendChild(zone);
+      var champ = zone.querySelector("input");
+      var envoi = zone.querySelector("button");
+      champ.focus();
+      corps.scrollTop = corps.scrollHeight;
+
+      zone.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var texte = champ.value.trim();
+        if (!texte) { return; }
+        champ.disabled = true;
+        envoi.disabled = true;
+        zone.remove();
+        bulle(texte, "ia-vous");
+        interroger(texte);
+      });
+    }
+
+    function interroger(texte) {
+      var attente = document.createElement("div");
+      attente.className = "ia-dit ia-attente";
+      attente.innerHTML = "<span></span><span></span><span></span>";
+      corps.appendChild(attente);
+      corps.scrollTop = corps.scrollHeight;
+
+      histoire.push({ role: "user", content: texte });
+
+      var controleur = new AbortController();
+      var delai = setTimeout(function () { controleur.abort(); }, 25000);
+
+      fetch(IA_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: histoire }),
+        signal: controleur.signal
+      }).then(function (r) {
+        return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+      }).then(function (res) {
+        clearTimeout(delai);
+        attente.remove();
+        if (!res.ok || !res.d.texte) {
+          bulle(res.d && res.d.erreur
+            ? res.d.erreur
+            : "L'assistant ne répond pas. Écrivez à @nexorabe sur Instagram, on répond sous 24 h.", "ia-dit");
+          histoire.pop();
+          return apresReponse();
+        }
+        bulle(res.d.texte, "ia-dit");
+        histoire.push({ role: "assistant", content: res.d.texte });
         proposer([
-          { t: "J'ai une autre question", v: "encore" },
+          { t: "Poser une autre question", v: "libre" },
           { t: "Estimer le prix de mon site", v: "devis" }
         ], function (d) {
-          if (d.v === "encore") { return questions(); }
+          if (d.v === "libre") { return saisieLibre(); }
           etat = { besoin: "creer" };
           index = 1;
           suivante();
         });
+      }).catch(function () {
+        clearTimeout(delai);
+        attente.remove();
+        histoire.pop();
+        bulle("Je n'arrive pas à joindre l'assistant. Voici les questions les plus fréquentes.", "ia-dit");
+        questions();
       });
     }
 
