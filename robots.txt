@@ -1,0 +1,5 @@
+# Nexora - autorise tous les moteurs de recherche.
+User-agent: *
+Allow: /
+
+Sitemap: https://nexorabe.github.io/sitemap.xml

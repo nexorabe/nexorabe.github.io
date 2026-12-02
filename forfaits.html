@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forfaits — Nexora</title>
+<meta name="description" content="Les forfaits Nexora : Essentiel 100 €, Professionnel 150 €, Sur mesure dès 200 €. Comparatif complet, options à l'unité et conditions de facturation.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="barre">
+  <div class="contenu">
+    <a class="marque" href="index.html">
+      <img src="logo.png" alt="Nexora" width="804" height="781">
+      <span class="marque-nom">Nexora</span>
+    </a>
+    <nav class="barre-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html" aria-current="page">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="bouton" href="contact.html">Devis gratuit</a>
+    <button class="barre-bascule" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+  <div class="menu-mobile" id="menu-mobile">
+    <div class="contenu">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html" aria-current="page">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="bouton" href="contact.html">Devis gratuit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="tete-page">
+    <div class="contenu">
+      <p class="fil"><a href="index.html">Accueil</a> / Forfaits</p>
+      <h1>Des prix clairs, fixés avant de commencer</h1>
+      <p>
+        Le devis est gratuit et écrit. Une fois signé, le prix ne bouge plus, même si le projet
+        prend plus de temps que prévu de notre côté. Tout ce qui pourrait s'ajouter est listé
+        plus bas, avec son tarif.
+      </p>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="contenu">
+      <div class="offres">
+
+        <article class="offre" id="essentiel">
+          <div class="offre-haut"><h3>Essentiel</h3><span class="marqueur">1 page</span></div>
+          <p class="offre-resume">Pour présenter votre activité et être trouvé, vite et bien.</p>
+          <p class="prix">100 €<small>projet complet, en ligne en 1 semaine</small></p>
+          <ul>
+            <li>Une page longue, jusqu'à 6 sections</li>
+            <li>Présentation, services, avis, contact</li>
+            <li>Vos couleurs et votre logo</li>
+            <li>Formulaire de contact</li>
+            <li>Mise en ligne et HTTPS compris</li>
+            <li>1 série de corrections</li>
+          </ul>
+          <a class="bouton bouton--fantome bouton--large" href="contact.html#forfait-essentiel">Choisir Essentiel</a>
+        </article>
+
+        <article class="offre offre--phare" id="professionnel">
+          <div class="offre-haut"><h3>Professionnel</h3><span class="marqueur">Le plus demandé</span></div>
+          <p class="offre-resume">Un vrai site à plusieurs pages, construit autour de votre activité.</p>
+          <p class="prix">150 €<small>projet complet, livré en 2 à 3 semaines</small></p>
+          <ul>
+            <li>Jusqu'à 5 pages</li>
+            <li>Maquette validée avant le développement</li>
+            <li>Galerie photo ou catalogue</li>
+            <li>Référencement de base sur chaque page</li>
+            <li>2 séries de corrections</li>
+            <li>30 min de prise en main en visio</li>
+            <li>Mode d'emploi écrit</li>
+          </ul>
+          <a class="bouton bouton--large" href="contact.html#forfait-pro">Choisir Professionnel</a>
+        </article>
+
+        <article class="offre" id="sur-mesure">
+          <div class="offre-haut"><h3>Sur mesure</h3><span class="marqueur">Projets ambitieux</span></div>
+          <p class="offre-resume">Quand il faut une fonction que les autres forfaits ne couvrent pas.</p>
+          <p class="prix">dès 200 €<small>devis précis après le premier échange</small></p>
+          <ul>
+            <li>Nombre de pages illimité</li>
+            <li>Réservation en ligne, espace membre, site en deux langues</li>
+            <li>Identité visuelle possible</li>
+            <li>3 séries de corrections</li>
+            <li>1 h de prise en main</li>
+            <li>Suivi pendant 3 mois</li>
+          </ul>
+          <a class="bouton bouton--fantome bouton--large" href="contact.html#forfait-mesure">Parler du projet</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--creuse" id="comparatif">
+    <div class="contenu">
+      <div class="entete-section">
+        <span class="etiquette">Comparatif</span>
+        <h2>Ligne par ligne</h2>
+        <p>Sur un petit écran, le tableau se fait glisser vers la gauche.</p>
+      </div>
+      <div class="cadre-tableau">
+        <table class="comparatif">
+          <caption class="lecteur-ecran">Comparaison des trois forfaits Nexora</caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="colonne-phare">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">&nbsp;</th>
+              <th scope="col">Essentiel</th>
+              <th scope="col">Professionnel</th>
+              <th scope="col">Sur mesure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Prix</th>
+              <td>100 €</td>
+              <td>150 €</td>
+              <td>dès 200 €</td>
+            </tr>
+            <tr>
+              <th scope="row">Pages comprises</th>
+              <td>1 page, 6 sections</td>
+              <td>jusqu'à 5</td>
+              <td>illimitées</td>
+            </tr>
+            <tr>
+              <th scope="row">Maquette avant développement</th>
+              <td class="non">non</td>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+            </tr>
+            <tr>
+              <th scope="row">Galerie photo ou catalogue</th>
+              <td class="non">non</td>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+            </tr>
+            <tr>
+              <th scope="row">Formulaire de contact</th>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+            </tr>
+            <tr>
+              <th scope="row">Affichage responsive</th>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+            </tr>
+            <tr>
+              <th scope="row">Référencement de base</th>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+              <td>oui, avec suivi</td>
+            </tr>
+            <tr>
+              <th scope="row">Fonctions spécifiques</th>
+              <td class="non">non</td>
+              <td class="non">non</td>
+              <td>réservation, membres, 2 langues</td>
+            </tr>
+            <tr>
+              <th scope="row">Séries de corrections</th>
+              <td>1</td>
+              <td>2</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <th scope="row">Prise en main en visio</th>
+              <td class="non">non</td>
+              <td>30 min</td>
+              <td>1 h</td>
+            </tr>
+            <tr>
+              <th scope="row">Mode d'emploi écrit</th>
+              <td class="non">non</td>
+              <td class="oui">oui</td>
+              <td class="oui">oui</td>
+            </tr>
+            <tr>
+              <th scope="row">Délai indicatif</th>
+              <td>1 semaine</td>
+              <td>2 à 3 semaines</td>
+              <td>selon le projet</td>
+            </tr>
+            <tr>
+              <th scope="row">Corrections de bugs offertes</th>
+              <td>30 jours</td>
+              <td>30 jours</td>
+              <td>3 mois</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande" id="options">
+    <div class="contenu">
+      <div class="entete-section">
+        <span class="etiquette">Options</span>
+        <h2>À ajouter si vous en avez besoin</h2>
+        <p>Rien n'est ajouté sans votre accord. Ces lignes apparaissent sur le devis, ou n'y sont pas.</p>
+      </div>
+      <div class="options">
+        <div class="option">
+          <b>Page supplémentaire</b>
+          <span class="montant">20 €</span>
+          <span>Au-delà de ce que comprend votre forfait, dans le même style que le reste du site.</span>
+        </div>
+        <div class="option">
+          <b>Logo et identité visuelle</b>
+          <span class="montant">40 €</span>
+          <span>Logo en plusieurs formats, palette de couleurs, choix des polices, mode d'emploi d'une page.</span>
+        </div>
+        <div class="option">
+          <b>Rédaction des textes</b>
+          <span class="montant">15 € / page</span>
+          <span>Vous savez ce que vous faites, on trouve les mots pour le dire. On écrit la première version, vous la corrigez.</span>
+        </div>
+        <div class="option">
+          <b>Maintenance mensuelle</b>
+          <span class="montant">10 € / mois</span>
+          <span>Mises à jour de sécurité, sauvegarde chaque semaine, surveillance de la disponibilité, et jusqu'à 3 petites modifications de texte ou de photo par mois. Sans engagement.</span>
+        </div>
+        <div class="option">
+          <b>Formation supplémentaire</b>
+          <span class="montant">15 € / heure</span>
+          <span>Au-delà du temps compris dans le forfait, pour gérer votre site en autonomie complète.</span>
+        </div>
+        <div class="option">
+          <b>Refonte d'un site existant</b>
+          <span class="montant">sur devis</span>
+          <span>Après un diagnostic écrit et gratuit de votre site actuel.</span>
+        </div>
+        <div class="option">
+          <b>Nom de domaine</b>
+          <span class="montant">environ 15 € / an</span>
+          <span>Payé directement au registrar, à votre nom. On cherche et on configure, sans marge.</span>
+        </div>
+        <div class="option">
+          <b>Hébergement</b>
+          <span class="montant">dès 40 € / an</span>
+          <span>Payé directement à l'hébergeur, à votre nom. Vous restez maître de votre site.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--creuse" id="facturation">
+    <div class="contenu">
+      <div class="standards-grille">
+        <div class="entete-section" style="margin-bottom:0">
+          <span class="etiquette">Facturation</span>
+          <h2>Comment on travaille, côté argent</h2>
+          <p>
+            Nexora est une mini-entreprise : les devis et les factures sont écrits, numérotés
+            et payables par virement. Rien ne se règle en liquide.
+          </p>
+          <a class="bouton" href="contact.html">Demander un devis gratuit</a>
+        </div>
+        <div class="standards">
+          <div class="standard"><b>Gratuit</b><span>Le devis, le premier échange et le diagnostic d'un site existant</span></div>
+          <div class="standard"><b>30 %</b><span>Acompte à la commande, pour lancer le projet</span></div>
+          <div class="standard"><b>70 %</b><span>Solde à la livraison, une fois le site en ligne et validé</span></div>
+          <div class="standard"><b>Virement</b><span>Facture écrite et numérotée, aucun paiement en liquide</span></div>
+          <div class="standard"><b>30 jours</b><span>Corrections de bugs offertes après la mise en ligne</span></div>
+          <div class="standard"><b>100 %</b><span>Vous êtes propriétaire du site, du domaine et des fichiers</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande" id="questions-prix">
+    <div class="contenu">
+      <div class="entete-section">
+        <span class="etiquette">Questions sur les prix</span>
+        <h2>Ce qu'on nous demande le plus souvent</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Pourquoi c'est moins cher qu'une agence ?</summary>
+          <p>
+            Parce que Nexora est une mini-entreprise : pas de bureaux à payer, pas de salaires,
+            pas de commerciaux. On travaille sur un nombre limité de projets à la fois, et on
+            annonce un prix qui correspond à notre situation. En échange, on s'engage sur les
+            mêmes délais et les mêmes standards techniques qu'un prestataire classique.
+          </p>
+        </details>
+        <details>
+          <summary>Est-ce que je paie quelque chose chaque année ?</summary>
+          <p>
+            Le forfait se paie une seule fois. Restent le nom de domaine (environ 15 € par an)
+            et l'hébergement (à partir de 40 € par an), que vous payez directement au registrar
+            et à l'hébergeur, à votre nom. On ne prend pas de marge dessus. La maintenance à
+            10 € par mois est facultative et sans engagement.
+          </p>
+        </details>
+        <details>
+          <summary>Qu'est-ce qui fait monter le prix ?</summary>
+          <p>
+            Trois choses, dans cet ordre : le nombre de pages, les fonctions spéciales
+            (réservation, espace membre, deuxième langue), et le fait de devoir écrire les
+            textes à votre place. Le design, lui, est compris dans tous les forfaits : on ne
+            facture pas le fait de faire quelque chose de beau.
+          </p>
+        </details>
+        <details>
+          <summary>Et si je veux arrêter en cours de route ?</summary>
+          <p>
+            L'acompte de 30 % couvre le travail déjà fait et reste acquis. Vous ne devez rien
+            de plus, et on vous remet ce qui a été produit : maquettes, textes, fichiers.
+            Aucun engagement de durée ne vous lie à Nexora.
+          </p>
+        </details>
+        <details>
+          <summary>Je peux changer de forfait après avoir commencé ?</summary>
+          <p>
+            Oui, vers le haut. Si vous réalisez en cours de route qu'il vous faut une page de
+            plus ou une galerie, on ajoute la ligne correspondante au devis et vous validez
+            avant qu'on continue. Jamais de supplément découvert sur la facture finale.
+          </p>
+        </details>
+        <details>
+          <summary>Vous faites des factures en règle ?</summary>
+          <p>
+            Oui. Chaque projet donne lieu à un devis écrit puis à une facture numérotée,
+            au nom de la mini-entreprise. C'est un document que vous pouvez présenter à votre
+            comptable comme n'importe quelle autre dépense professionnelle.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <div class="contenu">
+      <div class="appel-texte">
+        <h2>Pas sûr du forfait qu'il vous faut ?</h2>
+        <p>Décrivez votre activité en deux lignes. On vous dit lequel suffit, et souvent c'est le plus petit.</p>
+      </div>
+      <div class="appel-actions">
+        <a class="bouton" href="contact.html">Demander un devis</a>
+        <a class="bouton bouton--fantome" href="services.html">Voir le détail des services</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="contenu">
+    <div class="pied-haut">
+      <a class="marque" href="index.html">
+        <img src="logo.png" alt="Nexora" width="804" height="781">
+        <span class="marque-nom">Nexora</span>
+      </a>
+      <span class="pied-devise">Créez. Vendez. Grandissez.</span>
+      <nav class="pied-liens" aria-label="Pied de page">
+        <a href="services.html">Services</a>
+        <a href="forfaits.html">Forfaits</a>
+        <a href="methode.html">Méthode</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/nexorabe/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="pied-bas">
+      <p>Nexora &mdash; mini-entreprise, Belgique. Votre partenaire digital.</p>
+      <p>Devis gratuit &middot; Réponse sous 24 h</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

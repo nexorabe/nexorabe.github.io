@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Nexora</title>
+<meta name="description" content="Demandez un devis gratuit à Nexora. Réponse sous 24 h par message privé Instagram ou par e-mail.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="barre">
+  <div class="contenu">
+    <a class="marque" href="index.html">
+      <img src="logo.png" alt="Nexora" width="804" height="781">
+      <span class="marque-nom">Nexora</span>
+    </a>
+    <nav class="barre-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="bouton" href="#brief">Devis gratuit</a>
+    <button class="barre-bascule" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+  <div class="menu-mobile" id="menu-mobile">
+    <div class="contenu">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="bouton" href="#brief">Devis gratuit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="tete-page">
+    <div class="contenu">
+      <p class="fil"><a href="index.html">Accueil</a> / Contact</p>
+      <h1>Parlons de votre projet</h1>
+      <p>
+        Remplissez les cinq champs ci-dessous : on prépare votre message, vous le copiez et
+        vous nous l'envoyez. Réponse sous 24 h, devis gratuit et sans engagement.
+      </p>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="contenu">
+      <div class="contact-grille">
+
+        <div class="canaux">
+          <div class="canal">
+            <span class="etiquette">Instagram &middot; le plus rapide</span>
+            <span class="canal-valeur" id="valeur-instagram">@nexorabe</span>
+            <span class="canal-aide">Messages privés ouverts, on répond dans la journée.</span>
+            <div class="canal-actions">
+              <a class="mini-action" href="https://www.instagram.com/nexorabe/" target="_blank" rel="noopener">Ouvrir Instagram</a>
+              <button class="mini-action" type="button" data-copier="valeur-instagram">Copier</button>
+            </div>
+          </div>
+
+          <!-- Le jour ou nexora.brussels est achete, cette adresse peut devenir
+               contact@nexora.brussels : il suffit de la changer ici. -->
+          <div class="canal">
+            <span class="etiquette">E-mail</span>
+            <span class="canal-valeur" id="valeur-email">nexoraentreprise827@gmail.com</span>
+            <span class="canal-aide">Pour les devis, les factures et les documents.</span>
+            <div class="canal-actions">
+              <button class="mini-action" type="button" data-copier="valeur-email">Copier l'adresse</button>
+            </div>
+          </div>
+
+          <div class="canal">
+            <span class="etiquette">Où et quand</span>
+            <span class="canal-valeur">Belgique &middot; à distance</span>
+            <span class="canal-aide">Rendez-vous en visio, ou sur place à Bruxelles. Réponse du lundi au samedi.</span>
+          </div>
+
+          <div class="canal">
+            <span class="etiquette">Ce qui est gratuit</span>
+            <span class="canal-valeur">Devis &middot; diagnostic</span>
+            <span class="canal-aide">Le premier échange, le devis écrit et l'analyse d'un site existant ne coûtent rien.</span>
+          </div>
+        </div>
+
+        <form class="formulaire" id="brief" novalidate>
+          <span class="ancre" id="forfait-essentiel"></span>
+          <span class="ancre" id="forfait-pro"></span>
+          <span class="ancre" id="forfait-mesure"></span>
+          <span class="ancre" id="forfait-refonte"></span>
+          <div class="duo">
+            <div class="champ">
+              <label for="champ-nom">Votre nom</label>
+              <input id="champ-nom" name="nom" type="text" autocomplete="name" placeholder="Prénom et nom">
+            </div>
+            <div class="champ">
+              <label for="champ-forfait">Forfait visé</label>
+              <select id="champ-forfait" name="forfait">
+                <option>Essentiel</option>
+                <option selected>Professionnel</option>
+                <option>Sur mesure</option>
+                <option>Refonte d'un site existant</option>
+                <option>Je ne sais pas encore</option>
+              </select>
+            </div>
+          </div>
+          <div class="duo">
+            <div class="champ">
+              <label for="champ-budget">Budget envisagé</label>
+              <select id="champ-budget" name="budget">
+                <option>Moins de 100 €</option>
+                <option selected>100 à 150 €</option>
+                <option>150 à 200 €</option>
+                <option>Plus de 200 €</option>
+                <option>À discuter</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="champ-delai">Pour quand ?</label>
+              <select id="champ-delai" name="delai">
+                <option>Dès que possible</option>
+                <option selected>Dans le mois</option>
+                <option>Dans les trois mois</option>
+                <option>Pas de date fixe</option>
+              </select>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="champ-description">Votre activité et ce que le site doit faire</label>
+            <textarea id="champ-description" name="description" placeholder="Exemple : je tonds des pelouses dans le Brabant wallon, je veux montrer mes tarifs et recevoir des demandes de devis."></textarea>
+          </div>
+          <button class="bouton bouton--large" type="submit">Préparer mon message</button>
+
+          <div class="resultat" id="resultat" hidden>
+            <pre id="message-pret"></pre>
+            <div class="resultat-actions">
+              <button class="mini-action" type="button" id="copier-message">Copier le message</button>
+              <a class="mini-action" href="https://www.instagram.com/nexorabe/" target="_blank" rel="noopener">Ouvrir Instagram &rarr;</a>
+            </div>
+            <p class="etat" id="etat"></p>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--creuse" id="questions">
+    <div class="contenu">
+      <div class="entete-section">
+        <span class="etiquette">Avant de nous écrire</span>
+        <h2>Les réponses aux questions les plus fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Combien de temps pour avoir mon site ?</summary>
+          <p>
+            Une semaine pour un forfait Essentiel, deux à trois semaines pour un Professionnel,
+            à partir du moment où vous nous avez transmis vos textes et vos photos. C'est souvent
+            ça qui prend le plus de temps, alors on vous envoie dès le départ la liste de ce
+            qu'il nous faut.
+          </p>
+        </details>
+        <details>
+          <summary>Je n'ai pas de textes ni de photos. C'est bloquant ?</summary>
+          <p>
+            Non. On rédige une première version des textes à partir de notre échange et vous la
+            corrigez (15 € par page). Pour les images, on utilise des photos libres de droits en
+            attendant les vôtres. Beaucoup de sites démarrent exactement comme ça.
+          </p>
+        </details>
+        <details>
+          <summary>Le nom de domaine est compris ?</summary>
+          <p>
+            La recherche et la configuration, oui. L'achat reste à votre nom pour que vous
+            restiez propriétaire du domaine : comptez environ 15 € par an. On vous accompagne
+            pendant l'achat et on branche tout ensuite, sans prendre de marge.
+          </p>
+        </details>
+        <details>
+          <summary>Je pourrai modifier mon site moi-même ?</summary>
+          <p>
+            Oui. À la livraison, on prend 30 minutes avec vous pour vous montrer comment changer
+            un texte, une photo ou un prix. Vous repartez aussi avec un mode d'emploi écrit.
+            Si vous préférez ne pas y toucher, la maintenance à 10 € par mois couvre ces
+            petites modifications.
+          </p>
+        </details>
+        <details>
+          <summary>Et si j'ai un problème après la livraison ?</summary>
+          <p>
+            Les corrections de bugs sont gratuites pendant 30 jours après la mise en ligne.
+            Ensuite on reste joignables : une petite modification se règle généralement en un
+            message.
+          </p>
+        </details>
+        <details>
+          <summary>Nexora, c'est une vraie entreprise ?</summary>
+          <p>
+            Nexora est une mini-entreprise : un projet d'entreprise mené par des élèves dans un
+            cadre scolaire encadré, avec de vrais clients, de vrais devis et une vraie
+            comptabilité. Les sites sont livrés et facturés comme chez n'importe quel
+            prestataire. Le détail est sur la page <a href="a-propos.html">À propos</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Vous faites des boutiques en ligne ?</summary>
+          <p>
+            Un petit catalogue avec paiement par virement ou sur place, oui. Une vraie boutique
+            avec paiement par carte, gestion des stocks et des centaines de références, non :
+            c'est un autre métier et on préfère vous le dire tout de suite plutôt que de vous
+            faire perdre du temps.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="contenu">
+    <div class="pied-haut">
+      <a class="marque" href="index.html">
+        <img src="logo.png" alt="Nexora" width="804" height="781">
+        <span class="marque-nom">Nexora</span>
+      </a>
+      <span class="pied-devise">Créez. Vendez. Grandissez.</span>
+      <nav class="pied-liens" aria-label="Pied de page">
+        <a href="services.html">Services</a>
+        <a href="forfaits.html">Forfaits</a>
+        <a href="methode.html">Méthode</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/nexorabe/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="pied-bas">
+      <p>Nexora &mdash; mini-entreprise, Belgique. Votre partenaire digital.</p>
+      <p>Devis gratuit &middot; Réponse sous 24 h</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# En-tetes envoyes par Netlify. Ne pas renommer ce fichier.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Le logo ne change jamais : on autorise le navigateur a le garder un an.
+/logo.png
+  Cache-Control: public, max-age=31536000, immutable
