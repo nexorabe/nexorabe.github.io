@@ -219,11 +219,19 @@
      exterieur, donc rien a payer et rien a faire fuiter.
      Si tu changes un prix sur le site, change-le aussi dans TARIF.
      ================================================================ */
+  /* Tous ces montants sont HORS TVA, comme sur le site. */
   var TARIF = {
     essentiel: 100, pro: 150, mesure: 200,
     page: 20, logo: 40, texte: 15, maintenance: 10,
-    domaine: 15, hebergement: 40
+    domaine: 15, hebergement: 40,
+    tva: 21
   };
+
+  function euro(n) {
+    var arrondi = Math.round(n * 100) / 100;
+    var texte = (arrondi % 1 === 0) ? String(arrondi) : arrondi.toFixed(2).replace(".", ",");
+    return texte + " €";
+  }
 
   /* Adresse du serveur intermediaire (dossier serveur_nexora).
      Tant qu'elle est vide, l'assistant fonctionne en mode hors ligne :
@@ -498,30 +506,50 @@
         d.className = "l";
         d.innerHTML = "<b></b><span></span>";
         d.children[0].textContent = l[0];
-        d.children[1].textContent = l[1] + " €";
+        d.children[1].textContent = euro(l[1]);
         carte.appendChild(d);
       });
+
+      // Les tarifs sont hors TVA : on montre aussi ce que le client paiera.
+      var tva = total * TARIF.tva / 100;
+      var aPayer = total + tva;
+
+      function sousLigne(libelle, montant) {
+        var d = document.createElement("div");
+        d.className = "l";
+        d.innerHTML = "<b></b><span></span>";
+        d.children[0].textContent = libelle;
+        d.children[1].textContent = euro(montant);
+        carte.appendChild(d);
+      }
+      sousLigne("Total hors TVA", total);
+      sousLigne("TVA " + TARIF.tva + " %", tva);
+
       var tot = document.createElement("div");
       tot.className = "total";
-      tot.innerHTML = "<span>Total</span><span></span>";
-      tot.children[1].textContent = total + " €";
+      tot.innerHTML = "<span>À payer</span><span></span>";
+      tot.children[1].textContent = euro(aPayer);
       carte.appendChild(tot);
 
       var apres = document.createElement("p");
       apres.className = "apres";
       var recurrent = "À prévoir en plus chaque année : nom de domaine environ " + TARIF.domaine +
-                      " €, hébergement à partir de " + TARIF.hebergement + " €. Vous les payez directement, à votre nom.";
+                      " €, hébergement à partir de " + TARIF.hebergement +
+                      " €. Vous les payez directement au registrar et à l'hébergeur, à votre nom.";
       if (etat.suivi) {
-        recurrent += " Vous avez aussi demandé le suivi : " + TARIF.maintenance + " € par mois, sans engagement.";
+        recurrent += " Vous avez aussi demandé le suivi : " + TARIF.maintenance + " € hors TVA par mois, soit " +
+                     euro(TARIF.maintenance * (1 + TARIF.tva / 100)) + " par mois, sans engagement.";
       }
       apres.textContent = recurrent;
       carte.appendChild(apres);
       corps.appendChild(carte);
 
-      var detail = lignes.map(function (l) { return "- " + l[0] + " : " + l[1] + " €"; }).join("\n");
+      var detail = lignes.map(function (l) { return "- " + l[0] + " : " + euro(l[1]) + " hors TVA"; }).join("\n");
       finir("Bonjour Nexora,\n\nJ'ai utilisé votre estimateur sur le site.\n\n" + detail +
-            "\nTotal estimé : " + total + " €" +
-            (etat.suivi ? "\nAvec le suivi mensuel à " + TARIF.maintenance + " €/mois." : "") +
+            "\nTotal hors TVA : " + euro(total) +
+            "\nTVA " + TARIF.tva + " % : " + euro(tva) +
+            "\nÀ payer : " + euro(aPayer) +
+            (etat.suivi ? "\nAvec le suivi mensuel à " + euro(TARIF.maintenance) + " hors TVA par mois." : "") +
             "\n\nVoici mon activité : \n\nPouvez-vous me confirmer ce prix et le délai ? Merci.");
     }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forfaits — Nexora</title>
-<meta name="description" content="Les forfaits Nexora : Essentiel 100 €, Professionnel 150 €, Sur mesure dès 200 €. Comparatif complet, options à l'unité et conditions de facturation.">
+<meta name="description" content="Les forfaits Nexora : Essentiel 100 €, Professionnel 150 €, Sur mesure dès 200 €, hors TVA. Comparatif complet, options à l'unité et conditions de facturation.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -63,7 +63,7 @@
         <article class="offre" id="essentiel">
           <div class="offre-haut"><h3>Essentiel</h3><span class="marqueur">1 page</span></div>
           <p class="offre-resume">Pour présenter votre activité et être trouvé, vite et bien.</p>
-          <p class="prix">100 €<small>projet complet, en ligne en 1 semaine</small></p>
+          <p class="prix">100 €<small class="tva">hors TVA &middot; 121 € à payer</small><small>projet complet, en ligne en 1 semaine</small></p>
           <ul>
             <li>Une page longue, jusqu'à 6 sections</li>
             <li>Présentation, services, avis, contact</li>
@@ -78,7 +78,7 @@
         <article class="offre offre--phare" id="professionnel">
           <div class="offre-haut"><h3>Professionnel</h3><span class="marqueur">Le plus demandé</span></div>
           <p class="offre-resume">Un vrai site à plusieurs pages, construit autour de votre activité.</p>
-          <p class="prix">150 €<small>projet complet, livré en 2 à 3 semaines</small></p>
+          <p class="prix">150 €<small class="tva">hors TVA &middot; 181,50 € à payer</small><small>projet complet, livré en 2 à 3 semaines</small></p>
           <ul>
             <li>Jusqu'à 5 pages</li>
             <li>Maquette validée avant le développement</li>
@@ -94,7 +94,7 @@
         <article class="offre" id="sur-mesure">
           <div class="offre-haut"><h3>Sur mesure</h3><span class="marqueur">Projets ambitieux</span></div>
           <p class="offre-resume">Quand il faut une fonction que les autres forfaits ne couvrent pas.</p>
-          <p class="prix">dès 200 €<small>devis précis après le premier échange</small></p>
+          <p class="prix">dès 200 €<small class="tva">hors TVA &middot; dès 242 € à payer</small><small>devis précis après le premier échange</small></p>
           <ul>
             <li>Nombre de pages illimité</li>
             <li>Réservation en ligne, espace membre, site en deux langues</li>
@@ -136,10 +136,16 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Prix</th>
+              <th scope="row">Prix hors TVA</th>
               <td>100 €</td>
               <td>150 €</td>
               <td>dès 200 €</td>
+            </tr>
+            <tr>
+              <th scope="row">À payer, TVA 21 % comprise</th>
+              <td>121 €</td>
+              <td>181,50 €</td>
+              <td>dès 242 €</td>
             </tr>
             <tr>
               <th scope="row">Pages comprises</th>
@@ -226,6 +232,7 @@
         <h2>À ajouter si vous en avez besoin</h2>
         <p>Rien n'est ajouté sans votre accord. Ces lignes apparaissent sur le devis, ou n'y sont pas.</p>
       </div>
+      <p class="note-tva">Prix hors TVA. Ajoutez 21 % pour le montant réellement payé : une page supplémentaire à 20 € revient à 24,20 €.</p>
       <div class="options">
         <div class="option">
           <b>Page supplémentaire</b>
@@ -284,6 +291,7 @@
           <a class="bouton" href="contact.html">Demander un devis gratuit</a>
         </div>
         <div class="standards">
+          <div class="standard"><b>+ 21 %</b><span>TVA belge, ajoutée aux prix affichés et détaillée sur la facture</span></div>
           <div class="standard"><b>Gratuit</b><span>Le devis, le premier échange et le diagnostic d'un site existant</span></div>
           <div class="standard"><b>30 %</b><span>Acompte à la commande, pour lancer le projet</span></div>
           <div class="standard"><b>70 %</b><span>Solde à la livraison, une fois le site en ligne et validé</span></div>
@@ -303,6 +311,15 @@
       </div>
       <div class="faq">
         <details open>
+          <summary>Les prix affichés sont-ils avec ou sans TVA ?</summary>
+          <p>
+            Sans. Tous les prix de cette page sont <strong>hors TVA</strong>. La TVA belge de
+            21 % s'ajoute et apparaît sur une ligne séparée de la facture. Concrètement :
+            le forfait Essentiel à 100 € se règle 121 €, le Professionnel à 150 € se règle
+            181,50 €. Si vous êtes vous-même assujetti à la TVA, vous récupérez ces 21 %.
+          </p>
+        </details>
+        <details>
           <summary>Pourquoi c'est moins cher qu'une agence ?</summary>
           <p>
             Parce que Nexora est une mini-entreprise : pas de bureaux à payer, pas de salaires,
