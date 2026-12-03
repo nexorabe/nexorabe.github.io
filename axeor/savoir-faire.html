@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- ============================================================================
+     AXEOR Turbomachines — Savoir-faire (planche 01)
+     Site vitrine de démonstration : l'entreprise est inventée.
+
+     Le squelette de cette page (bandeau, navigation, menu, écran d'ouverture,
+     pied de page) est recopié à l'identique dans les sept pages : elles
+     s'ouvrent donc seules, sans serveur ni outil de construction. Le style et
+     le JavaScript, eux, sont partagés dans assets/ — une correction là se voit
+     sur tout le site.
+============================================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Les quatre familles de pièces tournantes usinées par AXEOR et la gamme d'usinage, étape par étape. Site vitrine de démonstration.">
+<meta name="robots" content="noindex">
+<title>Savoir-faire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/axeor.css">
+<!-- ===================== BANDEAU + NAVIGATION =====================
+     Le bandeau dit en premier ce qu'est ce site : une vitrine de
+     démonstration pour une entreprise inventée. Il est sur chaque page,
+     au-dessus du logo, pour que personne ne le découvre en bas.
+-->
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="bandeau" role="note">
+    <b>Site vitrine</b>
+    <i>Démonstration &mdash; AXEOR Turbomachines est une entreprise fictive, aucun devis n&rsquo;est traité</i>
+  </div>
+  <div class="nav__in wrap">
+    <a class="brand" href="index.html" aria-label="AXEOR, page d'accueil">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13.5" class="ln"/>
+        <g class="lnb">
+          <path id="nvb" d="M20.21 12.46 C23.52 13.26 26.6 16 28.13 19.02"/>
+          <use href="#nvb" transform="rotate(60 16 16)"/>
+          <use href="#nvb" transform="rotate(120 16 16)"/>
+          <use href="#nvb" transform="rotate(180 16 16)"/>
+          <use href="#nvb" transform="rotate(240 16 16)"/>
+          <use href="#nvb" transform="rotate(300 16 16)"/>
+        </g>
+        <circle cx="16" cy="16" r="4.6" class="fd"/>
+        <circle cx="16" cy="16" r="4.6" class="lnb"/>
+        <circle cx="16" cy="16" r="1.6" style="fill:var(--brass)"/>
+      </svg>
+      <span>
+        <span class="brand__txt">AXEOR</span>
+        <span class="brand__sub">Nivelles &middot; BE</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Pages du site">
+      <a href="savoir-faire.html" aria-current="page">Savoir-faire</a>
+      <a href="controle.html">Contrôle</a>
+      <a href="parc.html">Parc machines</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="references.html">Références</a>
+    </nav>
+    <a class="btn btn--solid nav__cta" href="contact.html">Demander un devis</a>
+    <button class="nav__burger" id="burger" type="button"
+            aria-expanded="false" aria-controls="menu">
+      <i aria-hidden="true"></i>Menu
+    </button>
+    <div class="nav__prog" id="prog"></div>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Toutes les pages" hidden>
+    <a class="menu__l" href="index.html">
+      <b>00</b><span>Accueil</span><em>Spécialité, chiffres et sommaire</em>
+    </a>
+    <a class="menu__l" href="savoir-faire.html" aria-current="page">
+      <b>01</b><span>Savoir-faire</span><em>Ce que nous usinons, et comment</em>
+    </a>
+    <a class="menu__l" href="controle.html">
+      <b>02</b><span>Contrôle</span><em>Mesurer, prouver, signer</em>
+    </a>
+    <a class="menu__l" href="parc.html">
+      <b>03</b><span>Parc machines</span><em>Les moyens, et où tournent les pièces</em>
+    </a>
+    <a class="menu__l" href="forfaits.html">
+      <b>04</b><span>Forfaits</span><em>Quatre prestations à prix annoncé</em>
+    </a>
+    <a class="menu__l" href="references.html">
+      <b>05</b><span>Références</span><em>Neuf ans de chantiers</em>
+    </a>
+    <a class="menu__l" href="contact.html">
+      <b>06</b><span>Contact</span><em>Poser une question, demander un devis</em>
+    </a>
+  <a class="btn btn--solid menu__cta" href="contact.html">Demander un devis <span class="btn__arr">&rarr;</span></a>
+</nav>
+
+<!-- ===================== OUVERTURE =====================
+     Le site s'ouvre comme une machine qui démarre : le logo se dessine trait
+     par trait, une barre suit le chargement réel (polices, géométrie 3D,
+     première image), puis deux volets s'écartent sur la page.
+-->
+<div class="intro" id="intro" role="status" aria-label="Chargement du site"
+     style="position:fixed;inset:0;z-index:200;background:#06080a">
+  <div class="intro__sh intro__sh--t"></div>
+  <div class="intro__sh intro__sh--b"></div>
+  <div class="intro__in">
+    <div class="intro__grid"></div>
+    <div class="intro__cnr intro__cnr--tl"></div>
+    <div class="intro__cnr intro__cnr--tr"></div>
+    <div class="intro__cnr intro__cnr--bl"></div>
+    <div class="intro__cnr intro__cnr--br"></div>
+    <div class="intro__mid">
+      <svg class="intro__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="i1" cx="16" cy="16" r="13.5" pathLength="1"/>
+        <g class="i2">
+          <path id="ibl" d="M20.21 12.46 C23.52 13.26 26.6 16 28.13 19.02" pathLength="1"/>
+          <use href="#ibl" transform="rotate(60 16 16)"/>
+          <use href="#ibl" transform="rotate(120 16 16)"/>
+          <use href="#ibl" transform="rotate(180 16 16)"/>
+          <use href="#ibl" transform="rotate(240 16 16)"/>
+          <use href="#ibl" transform="rotate(300 16 16)"/>
+        </g>
+        <circle class="i3" cx="16" cy="16" r="4.6" pathLength="1"/>
+        <circle class="i4" cx="16" cy="16" r="1.6"/>
+      </svg>
+      <p class="intro__name">AXEOR</p>
+      <p class="intro__sub">Turbomachines &middot; Nivelles</p>
+      <div class="intro__bar"><i id="intro-fill"></i></div>
+      <p class="intro__log mono" id="intro-log">Initialisation</p>
+    </div>
+    <div class="intro__pct mono" id="intro-pct">000</div>
+  </div>
+</div>
+
+<!-- ===================== CALQUES DE FINITION =====================
+     Grain de film, vignettage, viseur qui suit le curseur et barre d'état
+     en bas d'écran : le vocabulaire d'un poste de mesure.
+-->
+<div class="grain" aria-hidden="true"></div>
+<div class="vign" aria-hidden="true"></div>
+<div class="retic" id="retic" aria-hidden="true"><i></i><i></i></div>
+<div class="hud2" id="hud2" aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;z-index:8">
+  <span class="hud2__id"><b id="hud2-n">00</b> <span class="st" id="hud2-s">Accueil</span></span>
+  <span class="hud2__sp"><i id="hud2-f"></i></span>
+  <span id="hud2-p">000&thinsp;%</span>
+  <span id="hud2-c">X 0000 &middot; Y 0000</span>
+</div>
+
+<!-- la scène 3D occupe toute la page, derrière l'interface -->
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="spots" aria-hidden="true"></div>
+
+<main id="top">
+
+<section class="phead" data-vue="entete" data-titre="Savoir-faire">
+  <div class="wrap">
+    <div class="phead__in">
+      <p class="phead__ix"><b>Planche 01 / 06</b><i aria-hidden="true"></i><span>Savoir-faire</span></p>
+      <h1>Quatre familles de pièces, <em>une seule</em> façon de les usiner.</h1>
+      <p class="phead__lead">Du brut de forge à la pièce contrôlée, l'atelier suit toujours le même ordre. Voici ce que nous fabriquons, et chaque étape par laquelle une pièce passe.</p>
+      <nav class="subnav" aria-label="Sections de la page">
+        <a href="#metiers">01 Métiers</a>
+        <a href="#procedes">02 Procédés</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="metiers" data-vue="metiers">
+  <div class="rail"><div class="rail__line"></div><div class="rail__ticks"></div><div class="rail__id">01 / Métiers</div></div>
+  <div class="wrap band__in">
+    <div class="sec-head">
+      <p class="eyebrow">Ce que nous usinons</p>
+      <h2 class="h2">Quatre familles de pièces, une même exigence de concentricité.</h2>
+      <p class="lead">
+        Nous travaillons à l'unité et en petites séries, sur plan client ou sur relevé d'une pièce
+        existante. Ces quatre familles couvrent 94&nbsp;% de la charge de l'atelier.
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <article class="card" data-tilt>
+        <p class="card__ix">01</p>
+        <div class="card__fig">
+          <svg viewBox="0 0 180 92" aria-hidden="true">
+            <path class="ln" d="M6 36 H30 V30 H52 V33 H128 V29 H150 V37 H174"/>
+            <path class="ln" d="M6 56 H30 V62 H52 V59 H128 V63 H150 V55 H174"/>
+            <path class="ln" d="M6 36 V56 M174 37 V55"/>
+            <path class="cl" d="M0 46 H180"/>
+            <path class="lnb" d="M30 24 V68 M52 24 V68"/>
+            <path class="lns" d="M30 20 H52 M30 17 V23 M52 17 V23"/>
+            <text class="tx" x="41" y="14" text-anchor="middle">PORTÉE</text>
+            <text class="tx" x="90" y="84" text-anchor="middle">L 3200 &middot; CONCENTRICITÉ 5 &micro;m</text>
+          </svg>
+        </div>
+        <h3>Rotors &amp; arbres</h3>
+        <p>Arbres de compresseur, rotors de turbine, tambours. Rectification entre pointes des portées de palier et de joint, rainures de clavette, filetages d'ancrage.</p>
+        <dl class="card__specs">
+          <div><dt>Longueur</dt><dd>3 200 mm</dd></div>
+          <div><dt>&Oslash; max</dt><dd>650 mm</dd></div>
+          <div><dt>Concentricité</dt><dd>5 &micro;m</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" data-tilt>
+        <p class="card__ix">02</p>
+        <div class="card__fig">
+          <svg viewBox="0 0 180 92" aria-hidden="true">
+            <circle cx="90" cy="46" r="40" class="ln"/>
+            <g class="lnb">
+              <path id="cb2" d="M100.7 37 C112.3 37 122.9 44.3 128.1 54.1"/>
+              <use href="#cb2" transform="rotate(30 90 46)"/>
+              <use href="#cb2" transform="rotate(60 90 46)"/>
+              <use href="#cb2" transform="rotate(90 90 46)"/>
+              <use href="#cb2" transform="rotate(120 90 46)"/>
+              <use href="#cb2" transform="rotate(150 90 46)"/>
+              <use href="#cb2" transform="rotate(180 90 46)"/>
+              <use href="#cb2" transform="rotate(210 90 46)"/>
+              <use href="#cb2" transform="rotate(240 90 46)"/>
+              <use href="#cb2" transform="rotate(270 90 46)"/>
+              <use href="#cb2" transform="rotate(300 90 46)"/>
+              <use href="#cb2" transform="rotate(330 90 46)"/>
+            </g>
+            <circle cx="90" cy="46" r="14" class="fd"/>
+            <circle cx="90" cy="46" r="14" class="lnb"/>
+            <circle cx="90" cy="46" r="5" class="ln"/>
+            <path class="cl" d="M90 0 V92 M44 46 H136"/>
+            <text class="tx" x="90" y="86" text-anchor="middle">8 À 24 PALES &middot; Ra 0,4 &micro;m</text>
+          </svg>
+        </div>
+        <h3>Roues centrifuges</h3>
+        <p>Roues monobloc fraisées en 5 axes simultanés, pales minces et intercalaires. Finition des congés par électroérosion quand le rayon d'outil ne passe plus.</p>
+        <dl class="card__specs">
+          <div><dt>&Oslash; max</dt><dd>820 mm</dd></div>
+          <div><dt>Pales</dt><dd>8 à 24</dd></div>
+          <div><dt>État de surface</dt><dd>Ra 0,4 &micro;m</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" data-tilt>
+        <p class="card__ix">03</p>
+        <div class="card__fig">
+          <svg viewBox="0 0 180 92" aria-hidden="true">
+            <path class="ln" d="M96 48 A 15 15 0 0 1 82 64.6 A 18 18 0 0 1 62.2 48 A 21.5 21.5 0 0 1 82 24.5 A 25.5 25.5 0 0 1 109.9 48"/>
+            <path class="ln" d="M106 33 L168 25 M112 62 L168 71 M168 25 V71"/>
+            <circle cx="82" cy="48" r="14" class="lnb dsh"/>
+            <path class="cl" d="M82 10 V86 M44 48 H120"/>
+            <path class="lns" d="M168 25 L174 28 M168 71 L174 68"/>
+            <text class="tx" x="146" y="16" text-anchor="middle">BRIDE PED</text>
+            <text class="tx" x="90" y="88" text-anchor="middle">VOLUTE &middot; &Oslash; 1900 MAX</text>
+          </svg>
+        </div>
+        <h3>Carters &amp; volutes</h3>
+        <p>Corps de compresseur, volutes, diffuseurs et couvercles. Usinage des brides et des plans de joint sous exigence PED, épreuve hydraulique et contrôle d'étanchéité.</p>
+        <dl class="card__specs">
+          <div><dt>&Oslash; max</dt><dd>1 900 mm</dd></div>
+          <div><dt>Matières</dt><dd>Fonte, duplex</dd></div>
+          <div><dt>Directive</dt><dd>2014/68/UE</dd></div>
+        </dl>
+      </article>
+
+      <article class="card" data-tilt>
+        <p class="card__ix">04</p>
+        <div class="card__fig">
+          <svg viewBox="0 0 180 92" aria-hidden="true">
+            <path class="ln" d="M64 86 C56 58 70 30 94 12 L122 19 C102 40 92 62 94 86 Z"/>
+            <path class="fb" d="M94 12 L122 19 C116 26 111 33 107 39 L80 32 C84 25 89 18 94 12 Z"/>
+            <path class="lnb dsh" d="M90 6 L126 14"/>
+            <path class="lns" d="M80 32 L107 39"/>
+            <path class="cl" d="M24 48 H58"/>
+            <text class="tx" x="148" y="30" text-anchor="middle">+0,8 mm</text>
+            <text class="tx" x="148" y="42" text-anchor="middle">RECHARGÉ</text>
+            <text class="tx" x="30" y="88" text-anchor="start">RELEVÉ 142 PTS</text>
+          </svg>
+        </div>
+        <h3>Réparation &amp; remanufacturing</h3>
+        <p>Expertise de la pièce usée, relevé 3D quand le plan d'origine a disparu, rechargement laser puis réusinage aux cotes nominales. Nous refabriquons des rotors des années 1980.</p>
+        <dl class="card__specs">
+          <div><dt>Relevé</dt><dd>142 pts/pièce</dd></div>
+          <div><dt>Rechargement</dt><dd>Laser / TIG</dd></div>
+          <div><dt>Délai type</dt><dd>10 jours</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="procedes" data-vue="procedes">
+  <div class="rail"><div class="rail__line"></div><div class="rail__ticks"></div><div class="rail__id">02 / Procédés</div></div>
+  <div class="wrap band__in">
+    <div class="sec-head">
+      <p class="eyebrow">De la demande à la palette</p>
+      <h2 class="h2">La gamme d'usinage, étape par étape.</h2>
+      <p class="lead">
+        Chaque étape a un responsable nommé et un livrable. Les délais indiqués sont ceux que nous
+        tenons sur une pièce unitaire de complexité moyenne.
+      </p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <p class="step__n">01</p>
+        <h3>Étude &amp; devis</h3>
+        <p>Lecture du plan ou du fichier STEP, analyse de la gamme, choix de la matière et des reprises. Vous recevez le prix, le délai et la liste des points de contrôle.</p>
+        <p class="step__d">48 h</p>
+      </article>
+      <article class="step">
+        <p class="step__n">02</p>
+        <h3>CAO / FAO &amp; simulation</h3>
+        <p>Programmation 5 axes, simulation des collisions sur le jumeau de la machine réelle, vérification des efforts de coupe sur les pales minces.</p>
+        <p class="step__d">2 à 5 j</p>
+      </article>
+      <article class="step">
+        <p class="step__n">03</p>
+        <h3>Usinage</h3>
+        <p>Tournage dur, fraisage 5 axes simultanés, électroérosion à fil et par enfonçage, rectification cylindrique et plane. Prise de pièce sur montage dédié.</p>
+        <p class="step__d">3 à 20 j</p>
+      </article>
+      <article class="step">
+        <p class="step__n">04</p>
+        <h3>Traitements</h3>
+        <p>Traitement thermique sous vide, compaction isostatique à chaud, grenaillage de précontrainte, revêtement anti-érosion. Sous-traitants qualifiés, sous notre contrôle.</p>
+        <p class="step__d">5 à 12 j</p>
+      </article>
+      <article class="step">
+        <p class="step__n">05</p>
+        <h3>Contrôle non destructif</h3>
+        <p>Ressuage, ultrasons, radiographie selon l'exigence du cahier des charges. Opérateurs certifiés niveau 2, rapports signés et archivés dix ans.</p>
+        <p class="step__d">1 à 2 j</p>
+      </article>
+      <article class="step">
+        <p class="step__n">06</p>
+        <h3>Métrologie &amp; équilibrage</h3>
+        <p>Machine à mesurer tridimensionnelle à pont en salle régulée, puis équilibrage dynamique jusqu'à la classe G1 sur banc horizontal.</p>
+        <p class="step__d">1 à 3 j</p>
+      </article>
+      <article class="step">
+        <p class="step__n">07</p>
+        <h3>Dossier &amp; expédition</h3>
+        <p>Rapport dimensionnel, certificats matière 3.1, procès-verbal d'équilibrage, emballage sur mesure et protection anticorrosion.</p>
+        <p class="step__d">24 h</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__top">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" class="ln"/>
+          <g class="lnb">
+            <use href="#nvb" transform="rotate(0 16 16)"/>
+            <use href="#nvb" transform="rotate(60 16 16)"/>
+            <use href="#nvb" transform="rotate(120 16 16)"/>
+            <use href="#nvb" transform="rotate(180 16 16)"/>
+            <use href="#nvb" transform="rotate(240 16 16)"/>
+            <use href="#nvb" transform="rotate(300 16 16)"/>
+          </g>
+          <circle cx="16" cy="16" r="4.6" class="fd"/>
+          <circle cx="16" cy="16" r="4.6" class="lnb"/>
+          <circle cx="16" cy="16" r="1.6" style="fill:var(--brass)"/>
+        </svg>
+        <span>
+          <span class="brand__txt">AXEOR</span>
+          <span class="brand__sub">Précision &amp; turbomachines</span>
+        </span>
+      </div>
+      <nav class="foot__nav" aria-label="Toutes les pages">
+        <a href="index.html">Accueil</a>
+        <a href="savoir-faire.html" aria-current="page">Savoir-faire</a>
+        <a href="controle.html">Contrôle</a>
+        <a href="parc.html">Parc machines</a>
+        <a href="forfaits.html">Forfaits</a>
+        <a href="references.html">Références</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span><b>AXEOR SA</b> &mdash; Rue de l'Industrie 14, 1400 Nivelles</span>
+      <span>ISO 9001 &middot; EN 9100 &middot; ISO 14001</span>
+      <span>Site de démonstration &mdash; entreprise et références fictives</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- post-traitement : la floraison des reflets. Facultatif : si l'un de ces
+     fichiers manque, le moteur retombe tout seul sur le rendu direct. -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="assets/axeor.js"></script>
+<script src="assets/assistant.js"></script>
+
+</body>
+</html>

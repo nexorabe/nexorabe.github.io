@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- ============================================================================
+     AXEOR Turbomachines — Contact (planche 06)
+     Site vitrine de démonstration : l'entreprise est inventée.
+
+     Le squelette de cette page (bandeau, navigation, menu, écran d'ouverture,
+     pied de page) est recopié à l'identique dans les sept pages : elles
+     s'ouvrent donc seules, sans serveur ni outil de construction. Le style et
+     le JavaScript, eux, sont partagés dans assets/ — une correction là se voit
+     sur tout le site.
+============================================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un assistant répond aux questions sur l'usinage en français courant, et le formulaire prépare la demande de devis. Site vitrine de démonstration.">
+<meta name="robots" content="noindex">
+<title>Questions &amp; devis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/axeor.css">
+<!-- ===================== BANDEAU + NAVIGATION =====================
+     Le bandeau dit en premier ce qu'est ce site : une vitrine de
+     démonstration pour une entreprise inventée. Il est sur chaque page,
+     au-dessus du logo, pour que personne ne le découvre en bas.
+-->
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="bandeau" role="note">
+    <b>Site vitrine</b>
+    <i>Démonstration &mdash; AXEOR Turbomachines est une entreprise fictive, aucun devis n&rsquo;est traité</i>
+  </div>
+  <div class="nav__in wrap">
+    <a class="brand" href="index.html" aria-label="AXEOR, page d'accueil">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13.5" class="ln"/>
+        <g class="lnb">
+          <path id="nvb" d="M20.21 12.46 C23.52 13.26 26.6 16 28.13 19.02"/>
+          <use href="#nvb" transform="rotate(60 16 16)"/>
+          <use href="#nvb" transform="rotate(120 16 16)"/>
+          <use href="#nvb" transform="rotate(180 16 16)"/>
+          <use href="#nvb" transform="rotate(240 16 16)"/>
+          <use href="#nvb" transform="rotate(300 16 16)"/>
+        </g>
+        <circle cx="16" cy="16" r="4.6" class="fd"/>
+        <circle cx="16" cy="16" r="4.6" class="lnb"/>
+        <circle cx="16" cy="16" r="1.6" style="fill:var(--brass)"/>
+      </svg>
+      <span>
+        <span class="brand__txt">AXEOR</span>
+        <span class="brand__sub">Nivelles &middot; BE</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Pages du site">
+      <a href="savoir-faire.html">Savoir-faire</a>
+      <a href="controle.html">Contrôle</a>
+      <a href="parc.html">Parc machines</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="references.html">Références</a>
+    </nav>
+    <a class="btn btn--solid nav__cta" href="contact.html" aria-current="page">Demander un devis</a>
+    <button class="nav__burger" id="burger" type="button"
+            aria-expanded="false" aria-controls="menu">
+      <i aria-hidden="true"></i>Menu
+    </button>
+    <div class="nav__prog" id="prog"></div>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Toutes les pages" hidden>
+    <a class="menu__l" href="index.html">
+      <b>00</b><span>Accueil</span><em>Spécialité, chiffres et sommaire</em>
+    </a>
+    <a class="menu__l" href="savoir-faire.html">
+      <b>01</b><span>Savoir-faire</span><em>Ce que nous usinons, et comment</em>
+    </a>
+    <a class="menu__l" href="controle.html">
+      <b>02</b><span>Contrôle</span><em>Mesurer, prouver, signer</em>
+    </a>
+    <a class="menu__l" href="parc.html">
+      <b>03</b><span>Parc machines</span><em>Les moyens, et où tournent les pièces</em>
+    </a>
+    <a class="menu__l" href="forfaits.html">
+      <b>04</b><span>Forfaits</span><em>Quatre prestations à prix annoncé</em>
+    </a>
+    <a class="menu__l" href="references.html">
+      <b>05</b><span>Références</span><em>Neuf ans de chantiers</em>
+    </a>
+    <a class="menu__l" href="contact.html" aria-current="page">
+      <b>06</b><span>Contact</span><em>Poser une question, demander un devis</em>
+    </a>
+  <a class="btn btn--solid menu__cta" href="contact.html">Demander un devis <span class="btn__arr">&rarr;</span></a>
+</nav>
+
+<!-- ===================== OUVERTURE =====================
+     Le site s'ouvre comme une machine qui démarre : le logo se dessine trait
+     par trait, une barre suit le chargement réel (polices, géométrie 3D,
+     première image), puis deux volets s'écartent sur la page.
+-->
+<div class="intro" id="intro" role="status" aria-label="Chargement du site"
+     style="position:fixed;inset:0;z-index:200;background:#06080a">
+  <div class="intro__sh intro__sh--t"></div>
+  <div class="intro__sh intro__sh--b"></div>
+  <div class="intro__in">
+    <div class="intro__grid"></div>
+    <div class="intro__cnr intro__cnr--tl"></div>
+    <div class="intro__cnr intro__cnr--tr"></div>
+    <div class="intro__cnr intro__cnr--bl"></div>
+    <div class="intro__cnr intro__cnr--br"></div>
+    <div class="intro__mid">
+      <svg class="intro__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle class="i1" cx="16" cy="16" r="13.5" pathLength="1"/>
+        <g class="i2">
+          <path id="ibl" d="M20.21 12.46 C23.52 13.26 26.6 16 28.13 19.02" pathLength="1"/>
+          <use href="#ibl" transform="rotate(60 16 16)"/>
+          <use href="#ibl" transform="rotate(120 16 16)"/>
+          <use href="#ibl" transform="rotate(180 16 16)"/>
+          <use href="#ibl" transform="rotate(240 16 16)"/>
+          <use href="#ibl" transform="rotate(300 16 16)"/>
+        </g>
+        <circle class="i3" cx="16" cy="16" r="4.6" pathLength="1"/>
+        <circle class="i4" cx="16" cy="16" r="1.6"/>
+      </svg>
+      <p class="intro__name">AXEOR</p>
+      <p class="intro__sub">Turbomachines &middot; Nivelles</p>
+      <div class="intro__bar"><i id="intro-fill"></i></div>
+      <p class="intro__log mono" id="intro-log">Initialisation</p>
+    </div>
+    <div class="intro__pct mono" id="intro-pct">000</div>
+  </div>
+</div>
+
+<!-- ===================== CALQUES DE FINITION =====================
+     Grain de film, vignettage, viseur qui suit le curseur et barre d'état
+     en bas d'écran : le vocabulaire d'un poste de mesure.
+-->
+<div class="grain" aria-hidden="true"></div>
+<div class="vign" aria-hidden="true"></div>
+<div class="retic" id="retic" aria-hidden="true"><i></i><i></i></div>
+<div class="hud2" id="hud2" aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;z-index:8">
+  <span class="hud2__id"><b id="hud2-n">00</b> <span class="st" id="hud2-s">Accueil</span></span>
+  <span class="hud2__sp"><i id="hud2-f"></i></span>
+  <span id="hud2-p">000&thinsp;%</span>
+  <span id="hud2-c">X 0000 &middot; Y 0000</span>
+</div>
+
+<!-- la scène 3D occupe toute la page, derrière l'interface -->
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="spots" aria-hidden="true"></div>
+
+<main id="top">
+
+<section class="phead" data-vue="entete" data-titre="Contact">
+  <div class="wrap">
+    <div class="phead__in">
+      <p class="phead__ix"><b>Planche 06 / 06</b><i aria-hidden="true"></i><span>Contact</span></p>
+      <h1>Une question d'abord, <em>le devis</em> ensuite.</h1>
+      <p class="phead__lead">Notre métier parle une langue que personne n'apprend à l'école. Posez votre question à l'assistant, puis envoyez-nous le plan.</p>
+      <nav class="subnav" aria-label="Sections de la page">
+        <a href="#assistant">01 Assistant</a>
+        <a href="#contact">02 Devis</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="assistant" data-vue="assistant">
+  <div class="rail"><div class="rail__line"></div><div class="rail__ticks"></div><div class="rail__id">01 / Assistant</div></div>
+  <div class="wrap band__in">
+    <div class="sec-head">
+      <p class="eyebrow">Avant le devis</p>
+      <h2 class="h2">Posez la question en français courant.</h2>
+      <p class="lead">
+        « Concentricité », « Cpk », « 5 axes simultanés » : notre métier parle une langue
+        que personne n'apprend à l'école. Cet assistant la traduit. Il répond sur l'usinage,
+        sur nos pièces et sur les forfaits, à partir du dossier technique de ce site.
+      </p>
+    </div>
+
+    <div class="split">
+      <div>
+        <div id="ia-hote"></div>
+      </div>
+      <div>
+        <div class="sect">
+          <p class="sect__tag">Ce qu'il est</p>
+          <h3>Une IA, et elle le dit</h3>
+          <p>
+            Les réponses sont écrites à la demande par un modèle de langage, pas par un
+            ingénieur de l'atelier. Il peut se tromper sur un détail : rien de ce qu'il
+            écrit n'engage AXEOR.
+          </p>
+        </div>
+        <div class="sect" style="margin-top:1px">
+          <p class="sect__tag">Ce qu'il n'est pas</p>
+          <h3>Ni devis, ni commande</h3>
+          <p>
+            Il n'a accès à aucun carnet de commandes, aucun stock, aucun dossier client.
+            Pour un chiffrage, il faut passer par le formulaire juste en dessous.
+          </p>
+        </div>
+        <div class="sect" style="margin-top:1px">
+          <p class="sect__tag">Rappel</p>
+          <h3>Entreprise fictive</h3>
+          <p>
+            AXEOR Turbomachines n'existe pas : ce site est une démonstration. L'assistant
+            le confirmera si vous le lui demandez.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" data-vue="contact">
+  <div class="rail"><div class="rail__line"></div><div class="rail__ticks"></div><div class="rail__id">02 / Devis</div></div>
+  <div class="wrap band__in">
+    <div class="ct">
+
+      <div>
+        <div class="sec-head" style="margin-bottom:26px">
+          <p class="eyebrow">Demande de devis</p>
+          <h2 class="h2">Envoyez-nous le plan. Nous répondons sous 48&nbsp;h.</h2>
+        </div>
+        <form class="form" id="form-devis" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-soc">Société</label>
+              <input id="f-soc" name="soc" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-nom">Nom et fonction</label>
+              <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-mail">Courriel professionnel</label>
+              <input id="f-mail" name="mail" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-type">Type de pièce</label>
+              <select id="f-type" name="type">
+                <option>Rotor ou arbre</option>
+                <option>Roue centrifuge</option>
+                <option>Carter ou volute</option>
+                <option>Réparation d'une pièce existante</option>
+                <option>Autre / je ne sais pas encore</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Matière, quantité, délai souhaité</label>
+            <textarea id="f-msg" name="msg" placeholder="Ex. : 4 roues en Inconel 718, Ø 380 mm, livraison souhaitée fin mars, contrôle dimensionnel complet demandé."></textarea>
+          </div>
+          <div class="hero__acts">
+            <button class="btn btn--solid" type="submit">Envoyer la demande <span class="btn__arr">&rarr;</span></button>
+            <span class="hero__note">Vos fichiers suivront par courriel, nous acceptons STEP, IGES, PDF.</span>
+          </div>
+          <p class="form__ok" id="form-ok" hidden></p>
+        </form>
+      </div>
+
+      <div>
+        <dl class="info">
+          <div>
+            <dt>Atelier &amp; siège</dt>
+            <dd>Parc industriel de Nivelles&#8209;Sud<br>Rue de l'Industrie 14, 1400 Nivelles, Belgique</dd>
+          </div>
+          <div>
+            <dt>Devis et affaires</dt>
+            <dd><span id="v-mail">devis@axeor.be</span>
+              <button class="copy" type="button" data-copy="v-mail">Copier</button></dd>
+          </div>
+          <div>
+            <dt>Bureau d'études</dt>
+            <dd><span id="v-tel">+32 67 00 00 00</span>
+              <button class="copy" type="button" data-copy="v-tel">Copier</button></dd>
+          </div>
+          <div>
+            <dt>Astreinte arrêt de production</dt>
+            <dd><span id="v-tel2">+32 475 00 00 00</span>
+              <button class="copy" type="button" data-copy="v-tel2">Copier</button></dd>
+          </div>
+          <div>
+            <dt>Horaires d'atelier</dt>
+            <dd>Deux équipes, 6 h &ndash; 22 h, du lundi au vendredi</dd>
+          </div>
+        </dl>
+
+        <ul class="ask">
+          <li>Un plan 2D coté, ou un fichier STEP, même incomplet.</li>
+          <li>La matière et son état de livraison, si vous l'imposez.</li>
+          <li>La quantité, et si une série suivra.</li>
+          <li>Les contrôles attendus : dimensionnel, CND, équilibrage.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__top">
+      <div class="brand">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" class="ln"/>
+          <g class="lnb">
+            <use href="#nvb" transform="rotate(0 16 16)"/>
+            <use href="#nvb" transform="rotate(60 16 16)"/>
+            <use href="#nvb" transform="rotate(120 16 16)"/>
+            <use href="#nvb" transform="rotate(180 16 16)"/>
+            <use href="#nvb" transform="rotate(240 16 16)"/>
+            <use href="#nvb" transform="rotate(300 16 16)"/>
+          </g>
+          <circle cx="16" cy="16" r="4.6" class="fd"/>
+          <circle cx="16" cy="16" r="4.6" class="lnb"/>
+          <circle cx="16" cy="16" r="1.6" style="fill:var(--brass)"/>
+        </svg>
+        <span>
+          <span class="brand__txt">AXEOR</span>
+          <span class="brand__sub">Précision &amp; turbomachines</span>
+        </span>
+      </div>
+      <nav class="foot__nav" aria-label="Toutes les pages">
+        <a href="index.html">Accueil</a>
+        <a href="savoir-faire.html">Savoir-faire</a>
+        <a href="controle.html">Contrôle</a>
+        <a href="parc.html">Parc machines</a>
+        <a href="forfaits.html">Forfaits</a>
+        <a href="references.html">Références</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span><b>AXEOR SA</b> &mdash; Rue de l'Industrie 14, 1400 Nivelles</span>
+      <span>ISO 9001 &middot; EN 9100 &middot; ISO 14001</span>
+      <span>Site de démonstration &mdash; entreprise et références fictives</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- post-traitement : la floraison des reflets. Facultatif : si l'un de ces
+     fichiers manque, le moteur retombe tout seul sur le rendu direct. -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/GammaCorrectionShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="assets/axeor.js"></script>
+<script src="assets/assistant.js"></script>
+
+</body>
+</html>

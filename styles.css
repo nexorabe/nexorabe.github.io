@@ -579,7 +579,14 @@ table.comparatif col.colonne-phare, table.comparatif .colonne-phare { background
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none; opacity: .45; z-index: 0;
 }
-.offre { transform-style: preserve-3d; }
+/* La perspective se pose sur le CONTENEUR : sans elle, la rotation d'un
+   enfant reste plate et l'effet de relief ne se voit pas. */
+.offres, .engagements, .deroule, .services, .canaux, .vitrine { perspective: 1500px; }
+.offre, .engagement, .phase, .service, .canal { transform-style: preserve-3d; }
+.engagement, .phase, .service, .canal { transition: transform .25s ease, border-color .25s ease; }
+.engagement:hover, .service:hover { transform: translateY(-4px) rotateX(3deg); }
+.phase:hover { transform: translateY(-3px) rotateY(1.5deg); }
+.canal:hover { transform: translateY(-2px) rotateX(2.5deg); }
 .offre:hover { transform: translateY(-4px) rotateX(2.5deg); }
 .pilier { transition: transform .25s ease, background .25s ease; }
 .pilier:hover { transform: translateY(-2px); background: var(--encre-2); }
