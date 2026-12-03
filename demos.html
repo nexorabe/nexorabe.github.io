@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réalisations — Nexora</title>
+<meta name="description" content="Des sites de démonstration en 3D pour différents métiers, et un configurateur qui modélise votre site en direct avant même de commander.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- vitrine des demos, en relief ---------- */
+.vitrine { display: grid; gap: 1.4rem; perspective: 1500px; }
+@media (min-width: 900px) { .vitrine { grid-template-columns: repeat(3, 1fr); } }
+.piece {
+  position: relative; border: 1px solid var(--trait); border-radius: var(--rond);
+  background: var(--encre-2); overflow: hidden; min-width: 0;
+  transform-style: preserve-3d; transition: transform .3s cubic-bezier(.2,.7,.3,1), border-color .3s;
+  display: grid; align-content: start;
+}
+.piece:hover { border-color: var(--trait-fort); }
+.piece-ecran { aspect-ratio: 16 / 10; position: relative; overflow: hidden; border-bottom: 1px solid var(--trait); }
+.piece-ecran .faux { position: absolute; inset: 0; display: grid; align-content: center; gap: .5rem; padding: 1.2rem; }
+.piece-ecran .faux h4 { font-family: var(--titre); font-size: 1.15rem; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
+.piece-ecran .faux i { display: block; height: 4px; border-radius: 2px; opacity: .45; }
+.piece-ecran .faux .puce { display: inline-block; font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; padding: .2rem .5rem; border-radius: 999px; }
+.piece-corps { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .5rem; }
+.piece-corps h3 { font-size: 1.1rem; }
+.piece-corps p { color: var(--texte-doux); font-size: .9rem; }
+.piece-meta { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--texte-doux); }
+.piece-corps .bouton { margin-top: .4rem; }
+
+/* ---------- configurateur ---------- */
+.config { display: grid; gap: clamp(1.6rem, 3vw, 2.6rem); align-items: start; }
+@media (min-width: 980px) { .config { grid-template-columns: 340px 1fr; } }
+.reglages { display: grid; gap: 1rem; border: 1px solid var(--trait); border-radius: var(--rond); background: var(--encre-2); padding: 1.3rem; }
+.reglage { display: grid; gap: .35rem; min-width: 0; }
+.reglage > span { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texte-doux); }
+.reglage input, .reglage select {
+  font-family: var(--corps); font-size: .92rem; color: var(--texte); width: 100%; min-width: 0;
+  background: var(--encre); border: 1px solid var(--trait); border-radius: 9px; padding: .55rem .7rem;
+}
+.teintes { display: flex; flex-wrap: wrap; gap: .45rem; }
+.teintes button {
+  width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--trait); padding: 0;
+}
+.teintes button[aria-pressed="true"] { border-color: var(--texte); transform: scale(1.14); }
+.bascule { display: flex; gap: .4rem; }
+.bascule button {
+  flex: 1; font-family: var(--corps); font-size: .85rem; font-weight: 600; cursor: pointer;
+  padding: .5rem; border-radius: 9px; border: 1px solid var(--trait-fort);
+  background: transparent; color: var(--texte);
+}
+.bascule button[aria-pressed="true"] { background: var(--eclat); color: var(--sur-eclat); border-color: var(--eclat); }
+
+.apercu { perspective: 1600px; min-width: 0; display: grid; gap: .9rem; }
+.ecran {
+  transform-style: preserve-3d; transition: transform .3s cubic-bezier(.2,.7,.3,1);
+  border: 1px solid var(--trait); border-radius: 12px; overflow: hidden;
+  box-shadow: var(--ombre); background: var(--encre-3);
+}
+.ecran-barre { display: flex; align-items: center; gap: .4rem; padding: .55rem .75rem; background: var(--encre-3); border-bottom: 1px solid var(--trait); }
+.ecran-barre i { width: 8px; height: 8px; border-radius: 50%; background: var(--trait-fort); }
+.ecran-url {
+  flex: 1; min-width: 0; margin-left: .4rem; text-align: center;
+  font-family: var(--mono); font-size: .66rem; color: var(--texte-doux);
+  background: var(--encre); border: 1px solid var(--trait); border-radius: 999px;
+  padding: .16rem .6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* La maquette porte ses propres couleurs : elles changent avec les reglages. */
+.ecran-page { --f: #0B0D10; --t: #F2F4F6; --d: #99A1AB; --a: #4F8CFF; --b: #1A1D22;
+  background: var(--f); color: var(--t); padding: clamp(1rem, 3vw, 1.6rem); display: grid; gap: 1rem; }
+.mini-entete { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.mini-entete b { font-family: var(--titre); font-size: .95rem; letter-spacing: .02em; }
+.mini-entete nav { margin-left: auto; display: flex; gap: .55rem; font-size: .62rem; color: var(--d); }
+.mini-titre { font-family: var(--titre); font-weight: 700; font-size: clamp(1.3rem, 4.2vw, 2.1rem); line-height: 1.05; letter-spacing: -.03em; margin: 0; }
+.mini-titre em { font-style: normal; color: var(--a); }
+.mini-sous { font-size: .76rem; color: var(--d); max-width: 42ch; }
+.mini-bouton { justify-self: start; font-size: .68rem; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; background: var(--a); color: var(--f); }
+.mini-cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.mini-carte { background: var(--b); border-radius: 8px; padding: .6rem; display: grid; gap: .3rem; min-width: 0; }
+.mini-carte b { font-size: .64rem; }
+.mini-carte i { display: block; height: 3px; border-radius: 2px; background: var(--d); opacity: .35; }
+.apercu-note { font-family: var(--mono); font-size: .72rem; color: var(--texte-doux); }
+.apercu-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece, .ecran { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="contenu">
+    <a class="marque" href="index.html">
+      <img src="logo.png" alt="Nexora" width="804" height="781">
+      <span class="marque-nom">Nexora</span>
+    </a>
+    <nav class="barre-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="demos.html" aria-current="page">Réalisations</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="bouton" href="contact.html">Devis gratuit</a>
+    <button class="barre-bascule" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><span></span></button>
+  </div>
+  <div class="menu-mobile" id="menu-mobile">
+    <div class="contenu">
+      <a href="index.html">Accueil</a>
+      <a href="demos.html" aria-current="page">Réalisations</a>
+      <a href="services.html">Services</a>
+      <a href="forfaits.html">Forfaits</a>
+      <a href="methode.html">Méthode</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a class="bouton" href="contact.html">Devis gratuit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="tete-page">
+    <div class="contenu">
+      <p class="fil"><a href="index.html">Accueil</a> / Réalisations</p>
+      <h1>Des sites qu'on peut visiter</h1>
+      <p>
+        Trois sites complets, en relief, chacun pour un métier différent. Ce sont des
+        <strong>démonstrations</strong> : les commerces n'existent pas. On préfère vous
+        montrer de vrais sites fictifs plutôt que de fausses références clients.
+      </p>
+    </div>
+  </section>
+
+  <section class="bande">
+    <div class="contenu">
+      <div class="vitrine">
+
+        <article class="piece">
+          <div class="piece-ecran">
+            <div class="faux" style="background:#141008;color:#F6EEDF">
+              <span class="puce" style="background:#C8A253;color:#141008">Restaurant</span>
+              <h4>La cuisine du marché, tous les jours</h4>
+              <i style="background:#C8A253;width:70%"></i>
+              <i style="background:#BFAE91;width:45%"></i>
+            </div>
+          </div>
+          <div class="piece-corps">
+            <span class="piece-meta">Brasserie &middot; carte &amp; réservation</span>
+            <h3>Brasserie du Quai</h3>
+            <p>Univers sombre et chaud. Assiettes empilées en 3D qui suivent la souris, carte qui tourne sur un cube.</p>
+            <a class="bouton bouton--fantome bouton--large" href="demo-brasserie.html">Visiter la démo</a>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece-ecran">
+            <div class="faux" style="background:#F7F6F2;color:#14140F">
+              <span class="puce" style="background:#14140F;color:#F7F6F2">Coaching</span>
+              <h4>Trois mois pour changer d'habitude</h4>
+              <i style="background:#FF4D17;width:60%"></i>
+              <i style="background:#5C5C52;width:40%"></i>
+            </div>
+          </div>
+          <div class="piece-corps">
+            <span class="piece-meta">Coach sportif &middot; séances &amp; tarifs</span>
+            <h3>Cadence</h3>
+            <p>Univers clair et franc. Fiches de séance empilées en relief, hélice animée en fond, cartes qui se soulèvent.</p>
+            <a class="bouton bouton--fantome bouton--large" href="demo-coach.html">Visiter la démo</a>
+          </div>
+        </article>
+
+        <article class="piece">
+          <div class="piece-ecran">
+            <div class="faux" style="background:#0A0B0D;color:#F2F4F6">
+              <span class="puce" style="background:#FFFFFF;color:#0A0B0D">Agence</span>
+              <h4>Créez. Vendez. Grandissez.</h4>
+              <i style="background:#FFFFFF;width:65%"></i>
+              <i style="background:#99A1AB;width:42%"></i>
+            </div>
+          </div>
+          <div class="piece-corps">
+            <span class="piece-meta">Notre propre site &middot; 8 pages</span>
+            <h3>Nexora</h3>
+            <p>Le site que vous lisez. Logo en relief sur canvas, accueil multilingue, assistant qui chiffre une estimation.</p>
+            <a class="bouton bouton--fantome bouton--large" href="index.html">Revenir à l'accueil</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="bande bande--creuse" id="configurateur">
+    <div class="contenu">
+      <div class="entete-section">
+        <span class="etiquette">Avant-goût</span>
+        <h2>Voyez votre site avant de le commander</h2>
+        <p>
+          Entrez le nom de votre activité et choisissez une ambiance. La maquette à
+          droite se construit en direct, en relief. C'est un aperçu, pas un site
+          livrable : il sert à voir si on se comprend.
+        </p>
+      </div>
+
+      <div class="config">
+        <form class="reglages" id="reglages" autocomplete="off">
+          <label class="reglage">
+            <span>Nom de votre activité</span>
+            <input type="text" id="r-nom" maxlength="26" value="Votre entreprise" placeholder="Boulangerie Martin">
+          </label>
+          <label class="reglage">
+            <span>Votre métier</span>
+            <select id="r-metier">
+              <option value="restaurant">Restaurant, café, traiteur</option>
+              <option value="soin" selected>Coach, kiné, bien-être</option>
+              <option value="artisan">Artisan, bâtiment, jardin</option>
+              <option value="boutique">Boutique, créateur</option>
+              <option value="service">Service aux entreprises</option>
+            </select>
+          </label>
+          <div class="reglage">
+            <span>Ambiance</span>
+            <div class="bascule" role="group" aria-label="Ambiance">
+              <button type="button" id="a-sombre" aria-pressed="true">Sombre</button>
+              <button type="button" id="a-clair" aria-pressed="false">Claire</button>
+            </div>
+          </div>
+          <div class="reglage">
+            <span>Couleur d'accent</span>
+            <div class="teintes" id="teintes" role="group" aria-label="Couleur d'accent"></div>
+          </div>
+          <p class="apercu-note">Aucune donnée n'est envoyée : tout se calcule dans votre navigateur.</p>
+        </form>
+
+        <div class="apercu">
+          <div class="ecran" id="ecran">
+            <div class="ecran-barre" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span class="ecran-url" id="e-url">votre-entreprise.be</span>
+            </div>
+            <div class="ecran-page" id="e-page">
+              <div class="mini-entete">
+                <b id="e-nom">Votre entreprise</b>
+                <nav id="e-nav"><span>Accueil</span><span>Services</span><span>Contact</span></nav>
+              </div>
+              <p class="mini-titre" id="e-titre">Votre idée. <em>Notre expertise.</em></p>
+              <p class="mini-sous" id="e-sous">Une phrase qui dit ce que vous faites, pour qui, et pourquoi on vous choisit vous.</p>
+              <span class="mini-bouton" id="e-cta">Nous contacter</span>
+              <div class="mini-cartes" id="e-cartes"></div>
+            </div>
+          </div>
+          <p class="apercu-note">Bougez la souris sur la maquette : elle est en relief.</p>
+          <div class="apercu-actions">
+            <a class="bouton" href="contact.html">Demander ce site</a>
+            <a class="bouton bouton--fantome" href="forfaits.html">Voir les forfaits</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <div class="contenu">
+      <div class="appel-texte">
+        <h2>Ce que vous venez de voir coûte 100 €</h2>
+        <p>Hors TVA, soit 121 € à payer. Maquette validée avant le développement, mise en ligne comprise.</p>
+      </div>
+      <div class="appel-actions">
+        <a class="bouton" href="contact.html">Demander un devis</a>
+        <a class="bouton bouton--fantome" href="forfaits.html">Comparer les forfaits</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="contenu">
+    <div class="pied-haut">
+      <a class="marque" href="index.html">
+        <img src="logo.png" alt="Nexora" width="804" height="781">
+        <span class="marque-nom">Nexora</span>
+      </a>
+      <span class="pied-devise">Créez. Vendez. Grandissez.</span>
+      <nav class="pied-liens" aria-label="Pied de page">
+        <a href="demos.html">Réalisations</a>
+        <a href="services.html">Services</a>
+        <a href="forfaits.html">Forfaits</a>
+        <a href="methode.html">Méthode</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://www.instagram.com/nexorabe/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="pied-bas">
+      <p>Nexora &mdash; mini-entreprise, Belgique. Votre partenaire digital.</p>
+      <p>Les démonstrations présentent des commerces fictifs.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- la vitrine : chaque piece s'incline vers la souris ---------- */
+  var bougeOk = !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fin = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+  if (bougeOk && fin) {
+    Array.prototype.forEach.call(document.querySelectorAll(".piece"), function (p) {
+      p.addEventListener("pointermove", function (e) {
+        var r = p.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        p.style.transform = "rotateY(" + (x * 9).toFixed(1) + "deg) rotateX(" + (-y * 7).toFixed(1) + "deg) translateZ(14px)";
+      });
+      p.addEventListener("pointerleave", function () { p.style.transform = ""; });
+    });
+  }
+
+  /* ---------- le configurateur ---------- */
+  var METIERS = {
+    restaurant: {
+      titre: ["La cuisine du ", "marché", ", tous les jours"],
+      sous: "Une carte courte qui change chaque semaine, selon ce que les maraîchers apportent le matin.",
+      cta: "Réserver une table",
+      nav: ["La carte", "La maison", "Venir"],
+      cartes: ["Menu du jour", "Nos formules", "Réserver"]
+    },
+    soin: {
+      titre: ["Trois mois pour ", "changer", " d'habitude"],
+      sous: "Des séances de cinquante minutes, en petit groupe ou en individuel, avec un programme écrit.",
+      cta: "Première séance offerte",
+      nav: ["Séances", "Tarifs", "Horaires"],
+      cartes: ["Les séances", "Les tarifs", "Me contacter"]
+    },
+    artisan: {
+      titre: ["Le travail bien fait, ", "devis en 48 h", ""],
+      sous: "Vingt ans de métier, des chantiers propres, et un prix annoncé avant de commencer.",
+      cta: "Demander un devis",
+      nav: ["Métiers", "Chantiers", "Devis"],
+      cartes: ["Nos métiers", "Nos chantiers", "Nous joindre"]
+    },
+    boutique: {
+      titre: ["Nos pièces, ", "en ligne", " et en boutique"],
+      sous: "Des créations faites à la main, en petites séries, que vous pouvez aussi venir voir rue des Tanneurs.",
+      cta: "Voir la collection",
+      nav: ["Collection", "Atelier", "Venir"],
+      cartes: ["La collection", "L'atelier", "Nous trouver"]
+    },
+    service: {
+      titre: ["Votre problème, ", "notre métier", ""],
+      sous: "On s'occupe de ce que vous n'avez pas le temps de faire, avec un interlocuteur unique.",
+      cta: "Parler de mon projet",
+      nav: ["Services", "Méthode", "Contact"],
+      cartes: ["Nos services", "Notre méthode", "Nous écrire"]
+    }
+  };
+
+  var TEINTES = ["#4F8CFF", "#FF4D17", "#C8A253", "#1F9E6B", "#C44BD8", "#FFFFFF"];
+  var etat = { teinte: "#4F8CFF", sombre: true };
+
+  var el = function (id) { return document.getElementById(id); };
+  var page = el("e-page");
+
+  function sansAccents(t) {
+    return t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function domaine(nom) {
+    var base = sansAccents(nom).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return (base || "votre-entreprise") + ".be";
+  }
+
+  function rendre() {
+    var nom = el("r-nom").value.trim() || "Votre entreprise";
+    var m = METIERS[el("r-metier").value] || METIERS.soin;
+
+    el("e-nom").textContent = nom;
+    el("e-url").textContent = domaine(nom);
+    el("e-titre").innerHTML = "";
+    el("e-titre").appendChild(document.createTextNode(m.titre[0]));
+    var fort = document.createElement("em");
+    fort.textContent = m.titre[1];
+    el("e-titre").appendChild(fort);
+    el("e-titre").appendChild(document.createTextNode(m.titre[2]));
+    el("e-sous").textContent = m.sous;
+    el("e-cta").textContent = m.cta;
+
+    el("e-nav").innerHTML = "";
+    m.nav.forEach(function (n) {
+      var s = document.createElement("span");
+      s.textContent = n;
+      el("e-nav").appendChild(s);
+    });
+
+    el("e-cartes").innerHTML = "";
+    m.cartes.forEach(function (c) {
+      var d = document.createElement("div");
+      d.className = "mini-carte";
+      var b = document.createElement("b");
+      b.textContent = c;
+      d.appendChild(b);
+      [85, 60].forEach(function (w) {
+        var i = document.createElement("i");
+        i.style.width = w + "%";
+        d.appendChild(i);
+      });
+      el("e-cartes").appendChild(d);
+    });
+
+    if (etat.sombre) {
+      page.style.setProperty("--f", "#0B0D10");
+      page.style.setProperty("--t", "#F2F4F6");
+      page.style.setProperty("--d", "#99A1AB");
+      page.style.setProperty("--b", "#171A1F");
+    } else {
+      page.style.setProperty("--f", "#FBFAF7");
+      page.style.setProperty("--t", "#14140F");
+      page.style.setProperty("--d", "#5C5C52");
+      page.style.setProperty("--b", "#EFEDE6");
+    }
+    page.style.setProperty("--a", etat.teinte);
+  }
+
+  // Pastilles de couleur
+  TEINTES.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.background = c;
+    b.setAttribute("aria-label", "Couleur " + c);
+    b.setAttribute("aria-pressed", c === etat.teinte ? "true" : "false");
+    b.addEventListener("click", function () {
+      etat.teinte = c;
+      Array.prototype.forEach.call(el("teintes").children, function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      rendre();
+    });
+    el("teintes").appendChild(b);
+  });
+
+  el("a-sombre").addEventListener("click", function () {
+    etat.sombre = true;
+    el("a-sombre").setAttribute("aria-pressed", "true");
+    el("a-clair").setAttribute("aria-pressed", "false");
+    rendre();
+  });
+  el("a-clair").addEventListener("click", function () {
+    etat.sombre = false;
+    el("a-clair").setAttribute("aria-pressed", "true");
+    el("a-sombre").setAttribute("aria-pressed", "false");
+    rendre();
+  });
+
+  el("reglages").addEventListener("input", rendre);
+  el("reglages").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  // La maquette suit la souris, en relief
+  var apercu = document.querySelector(".apercu");
+  var ecran = el("ecran");
+  if (apercu && ecran && bougeOk && fin) {
+    apercu.addEventListener("pointermove", function (e) {
+      var r = ecran.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      ecran.style.transform = "rotateY(" + (x * 12).toFixed(1) + "deg) rotateX(" + (-y * 9).toFixed(1) + "deg) translateZ(20px)";
+    });
+    apercu.addEventListener("pointerleave", function () { ecran.style.transform = ""; });
+  }
+
+  rendre();
+})();
+</script>
+</body>
+</html>

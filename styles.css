@@ -156,7 +156,7 @@ a { color: inherit; }
 }
 .barre .contenu { display: flex; align-items: center; gap: 1rem; padding-block: .8rem; }
 .barre .marque img { height: 26px; }
-.barre-nav { display: none; margin-left: auto; gap: 1.4rem; }
+.barre-nav { display: none; margin-left: auto; gap: 1.05rem; }
 .barre-nav a {
   text-decoration: none; color: var(--texte-doux);
   font-size: .92rem; font-weight: 500; transition: color .18s;
@@ -188,7 +188,8 @@ a { color: inherit; }
 .menu-mobile a[aria-current="page"] { color: var(--texte); }
 .menu-mobile .bouton { margin-top: .8rem; }
 
-@media (min-width: 940px) {
+/* 7 entrees de menu : il faut plus de large avant d'abandonner le bouton burger. */
+@media (min-width: 1060px) {
   .barre-nav { display: flex; }
   .barre .bouton { display: inline-flex; }
   .barre-bascule { display: none; }

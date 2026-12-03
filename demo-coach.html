@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cadence — démonstration Nexora</title>
+<meta name="description" content="Démonstration Nexora : site vitrine en 3D pour un coach sportif. Ce coach n'existe pas.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* =====================================================================
+   DEMONSTRATION NEXORA - Cadence, coach sportif
+   Volontairement a l'oppose de la demo brasserie : fond clair, typo
+   large et serree, accent vif. Meme technique de relief, autre resultat.
+   ===================================================================== */
+:root {
+  --papier:  #F7F6F2;
+  --papier-2:#EFEDE6;
+  --encre:   #14140F;
+  --encre-2: #5C5C52;
+  --trait:   #DCD9CE;
+  --vif:     #FF4D17;
+  --appui:   #1F6F5C;
+  --titre: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --corps: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--papier); color: var(--encre);
+  font-family: var(--corps); font-size: 16px; line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--titre); font-weight: 900; margin: 0; line-height: .98; letter-spacing: -.035em; text-wrap: balance; text-transform: uppercase; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--vif); outline-offset: 2px; }
+
+.bloc {
+  width: 100%; max-width: 1140px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 760px) {
+  .bloc { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+
+/* ---------- bandeau de demonstration ---------- */
+.avis { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 60; background: #0A0B0D; }
+.avis .bloc { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-block: .5rem; font-size: .78rem; color: #99A1AB; }
+.avis img { height: 15px; width: auto; display: block; }
+.avis b { color: #F2F4F6; font-family: var(--corps); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .68rem; }
+.avis .marque { display: inline-flex; align-items: center; gap: .45rem; }
+.avis a { margin-left: auto; color: #0A0B0D; background: #FFFFFF; text-decoration: none; font-weight: 700; font-size: .74rem; padding: .3rem .75rem; border-radius: 999px; white-space: nowrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 61; background: #0A0B0D; }
+
+/* ---------- navigation ---------- */
+.nav { border-bottom: 2px solid var(--encre); background: var(--papier); }
+.nav .bloc { display: flex; align-items: center; gap: 1rem; padding-block: .85rem; }
+.enseigne { font-family: var(--titre); font-weight: 900; font-size: 1.3rem; letter-spacing: -.04em; text-transform: uppercase; }
+.enseigne i { font-style: normal; color: var(--vif); }
+.nav ul { margin-left: auto; display: none; gap: 1.6rem; font-size: .88rem; font-weight: 500; }
+.nav a { text-decoration: none; }
+@media (min-width: 760px) { .nav ul { display: flex; } }
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--titre); font-weight: 700; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase;
+  padding: .75rem 1.4rem; border: 2px solid var(--encre); background: var(--vif); color: #FFF;
+  text-decoration: none; cursor: pointer; border-radius: 0;
+  box-shadow: 4px 4px 0 var(--encre); transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--encre); }
+.bouton--vide { background: transparent; color: var(--encre); }
+.nav .bouton { margin-left: auto; padding: .5rem 1rem; }
+@media (min-width: 760px) { .nav .bouton { margin-left: 0; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 2px solid var(--encre); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
+.hero .bloc { position: relative; z-index: 1; display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); align-items: center; }
+@media (min-width: 960px) { .hero .bloc { grid-template-columns: 1.1fr .9fr; } }
+.hero-mots { display: grid; gap: 1.2rem; justify-items: start; min-width: 0; }
+.etiq { font-family: var(--titre); font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; background: var(--encre); color: var(--papier); padding: .3rem .7rem; }
+.hero h1 { font-size: clamp(2.8rem, 9vw, 5.2rem); }
+.hero h1 u { text-decoration: none; color: var(--vif); }
+.hero p { color: var(--encre-2); font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 44ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.preuves { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: .4rem; }
+.preuve b { display: block; font-family: var(--titre); font-size: 1.7rem; line-height: 1; }
+.preuve span { font-size: .78rem; color: var(--encre-2); }
+
+/* ---------- scene 3D : cartes de seance empilees ---------- */
+.scene { perspective: 1200px; display: grid; place-items: center; min-height: 340px; min-width: 0; }
+.jeu { position: relative; width: min(100%, 300px); height: 300px; transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.3,1); }
+.fiche {
+  position: absolute; inset: 0; border: 2px solid var(--encre); background: var(--papier);
+  padding: 1.3rem; display: grid; align-content: space-between;
+  box-shadow: 6px 6px 0 rgba(20,20,15,.12);
+}
+.fiche:nth-child(1) { transform: translateZ(-120px) translateY(26px) rotate(-6deg); background: var(--papier-2); }
+.fiche:nth-child(2) { transform: translateZ(-60px) translateY(13px) rotate(-3deg); }
+.fiche:nth-child(3) { transform: translateZ(0); border-color: var(--vif); }
+.fiche h3 { font-size: 1.5rem; }
+.fiche .jour { font-family: var(--titre); font-size: .7rem; letter-spacing: .2em; color: var(--vif); }
+.fiche ul { display: grid; gap: .35rem; font-size: .85rem; color: var(--encre-2); }
+.fiche li::before { content: "— "; color: var(--vif); }
+.fiche .duree { font-family: var(--titre); font-size: .8rem; letter-spacing: .1em; }
+
+/* ---------- sections ---------- */
+.creuse { background: var(--papier-2); border-block: 2px solid var(--encre); }
+.tete { display: grid; gap: .8rem; margin-bottom: 2.4rem; max-width: 52ch; justify-items: start; }
+.tete h2 { font-size: clamp(1.9rem, 5.5vw, 3rem); }
+.tete p { color: var(--encre-2); }
+
+.offres { display: grid; gap: 1.1rem; }
+@media (min-width: 880px) { .offres { grid-template-columns: repeat(3, 1fr); } }
+.offre {
+  border: 2px solid var(--encre); background: var(--papier); padding: 1.5rem;
+  display: grid; gap: .9rem; align-content: start; min-width: 0;
+  transform-style: preserve-3d; transition: transform .22s, box-shadow .22s;
+  box-shadow: 6px 6px 0 var(--encre);
+}
+.offre:hover { transform: translate(-3px, -3px) rotateX(4deg); box-shadow: 10px 12px 0 var(--encre); }
+.offre--phare { background: var(--encre); color: var(--papier); }
+.offre--phare .prix, .offre--phare h3 { color: var(--papier); }
+.offre--phare li { color: #BDBDB2; }
+.offre h3 { font-size: 1.35rem; }
+.prix { font-family: var(--titre); font-size: 2.3rem; line-height: 1; }
+.prix small { display: block; font-family: var(--corps); font-size: .76rem; font-weight: 500; color: var(--encre-2); letter-spacing: 0; margin-top: .3rem; }
+.offre--phare .prix small { color: #BDBDB2; }
+.offre ul { display: grid; gap: .4rem; font-size: .88rem; color: var(--encre-2); }
+.offre li::before { content: "+ "; color: var(--vif); font-weight: 700; }
+
+.jours { display: grid; gap: 1px; background: var(--encre); border: 2px solid var(--encre); }
+@media (min-width: 680px) { .jours { grid-template-columns: repeat(4, 1fr); } }
+.jour-case { background: var(--papier); padding: 1.1rem; display: grid; gap: .25rem; }
+.jour-case b { font-family: var(--titre); font-size: .72rem; letter-spacing: .18em; color: var(--vif); }
+.jour-case span { font-family: var(--titre); font-size: 1.05rem; }
+.jour-case small { color: var(--encre-2); font-size: .82rem; }
+
+.pied { border-top: 2px solid var(--encre); background: var(--encre); color: var(--papier); }
+.pied .bloc { padding-block: 2.2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.pied p { font-size: .85rem; color: #BDBDB2; }
+.pied a { color: var(--papier); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .jeu { transform: none !important; }
+  .hero canvas { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="avis">
+  <div class="bloc">
+    <span class="marque"><img src="logo.png" alt=""><b>Nexora</b></span>
+    <span>Démonstration — Cadence n'existe pas. Site construit pour montrer ce qu'on sait faire.</span>
+    <a href="contact.html">Je veux le mien</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="bloc">
+    <span class="enseigne">Cad<i>ence</i></span>
+    <ul>
+      <li><a href="#seances">Séances</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#horaires">Horaires</a></li>
+    </ul>
+    <a class="bouton" href="#tarifs">Essai gratuit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="relief" aria-hidden="true"></canvas>
+  <div class="bloc">
+    <div class="hero-mots">
+      <span class="etiq">Coaching &middot; Ixelles</span>
+      <h1>Trois mois pour <u>changer</u> d'habitude</h1>
+      <p>
+        Pas de contrat d'un an, pas de salle bondée. Des séances de cinquante minutes,
+        en petit groupe ou en individuel, avec un programme écrit que vous gardez.
+      </p>
+      <div class="hero-actions">
+        <a class="bouton" href="#tarifs">Première séance offerte</a>
+        <a class="bouton bouton--vide" href="#seances">Voir les séances</a>
+      </div>
+      <div class="preuves">
+        <div class="preuve"><b>50 min</b><span>par séance</span></div>
+        <div class="preuve"><b>6</b><span>personnes maximum</span></div>
+        <div class="preuve"><b>0 €</b><span>pour essayer</span></div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="jeu" id="jeu">
+        <div class="fiche"><span class="jour">Vendredi</span><h3>Mobilité</h3><span class="duree">50 min</span></div>
+        <div class="fiche"><span class="jour">Mercredi</span><h3>Cardio</h3><span class="duree">50 min</span></div>
+        <div class="fiche">
+          <span class="jour">Lundi</span>
+          <h3>Renfo<br>complet</h3>
+          <ul><li>Échauffement guidé</li><li>Quatre ateliers</li><li>Étirements</li></ul>
+          <span class="duree">50 min &middot; 6 places</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="seances">
+  <div class="bloc">
+    <div class="tete">
+      <span class="etiq">La méthode</span>
+      <h2>On mesure, on ajuste, on recommence</h2>
+      <p>
+        Première séance : on teste où vous en êtes. Toutes les quatre semaines, on
+        refait le même test. Si rien ne bouge, c'est le programme qu'on change, pas vous.
+      </p>
+    </div>
+    <div class="jours">
+      <div class="jour-case"><b>Semaine 1</b><span>Bilan</span><small>Mobilité, force, souffle. Par écrit.</small></div>
+      <div class="jour-case"><b>Semaines 2 à 5</b><span>Construction</span><small>Deux séances par semaine, charges légères.</small></div>
+      <div class="jour-case"><b>Semaine 6</b><span>Contrôle</span><small>On refait le bilan, on compare.</small></div>
+      <div class="jour-case"><b>Semaines 7 à 12</b><span>Progression</span><small>On augmente ce qui a bougé.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="creuse" id="tarifs">
+  <div class="bloc">
+    <div class="tete">
+      <span class="etiq">Tarifs</span>
+      <h2>Sans engagement, sans frais d'inscription</h2>
+      <p>Vous arrêtez quand vous voulez. Prévenez une semaine avant, c'est tout.</p>
+    </div>
+    <div class="offres">
+      <article class="offre">
+        <h3>Groupe</h3>
+        <p class="prix">15 €<small>la séance, six personnes maximum</small></p>
+        <ul><li>Deux créneaux par jour</li><li>Programme écrit</li><li>Bilan toutes les six semaines</li></ul>
+        <a class="bouton bouton--vide" href="contact.html">Essayer</a>
+      </article>
+      <article class="offre offre--phare">
+        <h3>Duo</h3>
+        <p class="prix">25 €<small>la séance et par personne, à deux</small></p>
+        <ul><li>Créneau choisi ensemble</li><li>Programme écrit pour chacun</li><li>Suivi par message</li></ul>
+        <a class="bouton" href="contact.html">Essayer</a>
+      </article>
+      <article class="offre">
+        <h3>Individuel</h3>
+        <p class="prix">45 €<small>la séance, rien que vous</small></p>
+        <ul><li>Horaire libre</li><li>Programme sur mesure</li><li>Suivi hebdomadaire</li></ul>
+        <a class="bouton bouton--vide" href="contact.html">Essayer</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="horaires">
+  <div class="bloc">
+    <div class="tete">
+      <span class="etiq">Où et quand</span>
+      <h2>Rue Malibran, Ixelles</h2>
+      <p>
+        Du lundi au samedi, 7h–10h et 17h–21h. Adresse fictive : ceci est une
+        démonstration construite par Nexora.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="bouton" href="contact.html">Je veux un site comme celui-ci</a>
+      <a class="bouton bouton--vide" href="demos.html">Voir les autres démos</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="bloc">
+    <p>Cadence — activité fictive, créée pour la démonstration.</p>
+    <p>Site construit par <a href="index.html">Nexora</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var bougeOk = !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var scene = document.querySelector(".scene");
+  var jeu = document.getElementById("jeu");
+  if (scene && jeu && bougeOk && window.matchMedia("(pointer: fine)").matches) {
+    scene.addEventListener("pointermove", function (e) {
+      var r = scene.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      jeu.style.transform = "rotateY(" + (x * 22).toFixed(1) + "deg) rotateX(" + (-y * 16).toFixed(1) + "deg)";
+    });
+    scene.addEventListener("pointerleave", function () { jeu.style.transform = ""; });
+  }
+
+  /* Fond : une helice de points en relief, projetee a la main. */
+  var toile = document.getElementById("relief");
+  if (!toile || !toile.getContext || !bougeOk) { return; }
+  var ctx = toile.getContext("2d");
+  var l = 0, h = 0;
+
+  function taille() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    l = toile.clientWidth; h = toile.clientHeight;
+    toile.width = Math.round(l * d); toile.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  var depart = performance.now();
+  function dessine(t) {
+    if (!l || !h) { taille(); }
+    var s = (t - depart) / 1000;
+    ctx.clearRect(0, 0, l, h);
+    var cx = l * 0.74, cy = h * 0.5, R = Math.min(l, h) * 0.3;
+    var points = [];
+    for (var i = 0; i < 110; i++) {
+      var p = i / 109;
+      var ang = p * Math.PI * 7 + s * 0.5;
+      var x = Math.cos(ang) * R;
+      var z = Math.sin(ang) * R;
+      var y = (p - 0.5) * R * 3.1;
+      var incl = 0.26;
+      var y2 = y * Math.cos(incl) - z * Math.sin(incl);
+      var z2 = y * Math.sin(incl) + z * Math.cos(incl);
+      var k = 2.3 / (2.3 + z2 / R);
+      points.push([cx + x * k, cy + y2 * k, k, p]);
+    }
+    points.sort(function (a, b) { return a[2] - b[2]; });
+    points.forEach(function (pt) {
+      ctx.beginPath();
+      ctx.arc(pt[0], pt[1], 1.2 + pt[2] * 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = pt[3] > 0.62 ? "#FF4D17" : "#1F6F5C";
+      ctx.globalAlpha = 0.07 + (pt[2] - 0.6) * 0.42;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(dessine);
+  }
+  taille();
+  window.addEventListener("resize", taille);
+  requestAnimationFrame(dessine);
+})();
+</script>
+</body>
+</html>
